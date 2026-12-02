@@ -27,6 +27,22 @@
     el.textContent = d > 1 ? d + ' days to go' : d === 1 ? 'Tomorrow!' : d === 0 ? 'Tonight · 5pm' : 'See you next year';
   });
 
+  // Twinkling stars over the Christmas graphics — [left %, top %, size (% of width), delay s, duration s]
+  var SPARK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.5 4.7 10.9 12 12-7.3 1.1-11.2 5.5-12 12-.8-6.5-4.7-10.9-12-12C7.3 10.9 11.2 6.5 12 0z"/></svg>';
+  var STARS = [[4,16,4.8,0,3.0],[3,52,3.1,1.2,2.6],[7,82,3.6,2.0,3.2],[13,6,2.8,0.6,2.8],[31,5,3.4,1.6,3.0],
+    [47,8,2.5,2.4,2.7],[62,6,3.1,0.3,3.1],[93,9,4.2,1.0,2.9],[96,38,2.8,2.2,2.6],[92,62,3.6,0.8,3.2],
+    [86,90,3.4,1.8,2.8],[75,86,2.5,0.4,3.0],[56,80,2.2,2.6,2.7],[34,79,2.8,1.4,3.3],[19,79,2.2,0.9,2.9]];
+  document.querySelectorAll('[data-stars]').forEach(function (box) {
+    var sky = document.createElement('div'); sky.className = 'sky'; sky.setAttribute('aria-hidden', 'true');
+    STARS.forEach(function (s) {
+      var st = document.createElement('span'); st.className = 'star'; st.innerHTML = SPARK;
+      st.style.left = s[0] + '%'; st.style.top = s[1] + '%'; st.style.width = s[2] + '%'; st.style.aspectRatio = '1';
+      st.style.animationDelay = s[3] + 's'; st.style.animationDuration = s[4] + 's';
+      sky.appendChild(st);
+    });
+    box.appendChild(sky);
+  });
+
   // Photos fade to colour, sections rise in
   if ('IntersectionObserver' in window) {
     var thr = []; for (var k = 0; k <= 20; k++) thr.push(k / 20);
