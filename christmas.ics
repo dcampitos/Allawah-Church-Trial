@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Allawah Community Church//Christmas//EN
+BEGIN:VEVENT
+UID:christmas-2026@allawahchurch.com
+DTSTAMP:20261202T000000Z
+DTSTART:20261220T060000Z
+DTEND:20261220T080000Z
+SUMMARY:An Allawah Church Christmas
+LOCATION:St George Christian School\, 67 Woids Avenue\, Allawah NSW 2218
+DESCRIPTION:Christmas carols\, Bible talk\, kids activities and a sausage sizzle. Everyone welcome!
+END:VEVENT
+END:VCALENDAR

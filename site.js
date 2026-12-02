@@ -1,0 +1,69 @@
+/* Allawah Church — trial site scripts */
+(function () {
+  // Header goes solid once you scroll past the top (homepage)
+  var sh = document.querySelector('.sh');
+  if (sh && !sh.classList.contains('page')) {
+    var onScroll = function () { sh.classList.toggle('solid', window.scrollY > 40); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // Christmas: live countdown + hide the section once Christmas service has passed
+  var EVENT = new Date('2026-12-20T17:00:00+11:00');
+  var HIDE_AFTER = new Date('2026-12-21T00:00:00+11:00');
+  var now = new Date();
+  document.querySelectorAll('[data-xmas-hide]').forEach(function (el) { if (now >= HIDE_AFTER) el.hidden = true; });
+  document.querySelectorAll('[data-countdown]').forEach(function (el) {
+    var a = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var b = new Date(EVENT.getFullYear(), EVENT.getMonth(), EVENT.getDate());
+    var d = Math.round((b - a) / 86400000);
+    el.textContent = d > 1 ? d + ' days to go' : d === 1 ? 'Tomorrow!' : d === 0 ? 'Tonight · 5pm' : 'See you next year';
+  });
+
+  // Photos fade to colour, sections rise in
+  if ('IntersectionObserver' in window) {
+    var thr = []; for (var k = 0; k <= 20; k++) thr.push(k / 20);
+    var cio = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      var rb = e.rootBounds, fills = rb && e.intersectionRect.height >= rb.height * 0.5;
+      e.target.classList.toggle('color', e.intersectionRatio >= 0.5 || !!fills);
+    }); }, { threshold: thr });
+    document.querySelectorAll('.cz').forEach(function (el) { cio.observe(el); });
+    var rio = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
+    }); }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.rv').forEach(function (el) { rio.observe(el); });
+  } else {
+    document.querySelectorAll('.cz').forEach(function (el) { el.classList.add('color'); });
+    document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Connect form: interest chips (pre-select from ?interest=...) and send by email
+  var form = document.getElementById('connectForm');
+  if (form) {
+    var want = new URLSearchParams(location.search).get('interest');
+    form.querySelectorAll('.chip').forEach(function (c) {
+      if (want && c.dataset.interest === want) c.setAttribute('aria-pressed', 'true');
+      c.addEventListener('click', function () {
+        c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      });
+    });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var f = form.elements, picks = [];
+      form.querySelectorAll('.chip[aria-pressed="true"]').forEach(function (c) { picks.push(c.dataset.interest); });
+      var body = 'Name: ' + f.name.value + '\nEmail: ' + f.email.value + (f.phone.value ? '\nPhone: ' + f.phone.value : '') +
+        (picks.length ? '\nInterested in: ' + picks.join(', ') : '') + '\n\n' + f.message.value;
+      location.href = 'mailto:info@allawahchurch.com?subject=' + encodeURIComponent('Connect with us — ' + f.name.value) +
+        '&body=' + encodeURIComponent(body);
+      var t = document.getElementById('thanks'); if (t) { t.hidden = false; t.focus(); }
+    });
+  }
+
+  // Share button (Christmas page)
+  document.querySelectorAll('[data-share]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var data = { title: 'An Allawah Church Christmas', text: 'Christmas service — Sunday 20 Dec, 5pm at St George Christian School, Allawah. Everyone welcome!', url: location.href };
+      if (navigator.share) { navigator.share(data).catch(function () {}); }
+      else if (navigator.clipboard) { navigator.clipboard.writeText(data.url).then(function () { b.lastChild.textContent = 'Link copied'; }); }
+    });
+  });
+})();
