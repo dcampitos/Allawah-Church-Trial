@@ -1,10 +1,18 @@
 /* Allawah Church — trial site scripts */
 (function () {
-  // Header goes solid once you scroll past the top (homepage)
-  var sh = document.querySelector('.sh');
-  if (sh && !sh.classList.contains('page')) {
-    var onScroll = function () { sh.classList.toggle('solid', window.scrollY > 40); };
-    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  // Full-screen menu
+  var btn = document.getElementById('menuBtn'), menu = document.getElementById('siteMenu');
+  if (btn && menu) {
+    var setMenu = function (open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      document.body.classList.toggle('menu-open', open);
+      if (open) { menu.hidden = false; requestAnimationFrame(function () { menu.classList.add('show'); }); var f = menu.querySelector('a'); if (f) f.focus(); }
+      else { menu.classList.remove('show'); menu.hidden = true; }
+    };
+    btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); btn.focus(); } });
+    menu.querySelectorAll('a').forEach(function (l) { l.addEventListener('click', function () { setMenu(false); }); });
   }
 
   // Christmas: live countdown + hide the section once Christmas service has passed

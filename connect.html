@@ -21,15 +21,13 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="sh page">
+<header class="sh">
   <a class="sh-logo" href="index.html" aria-label="Allawah Church home"><img src="images/logo-white.png" alt="Allawah Church" width="600" height="383"></a>
-  <nav aria-label="Main menu"><ul class="nav">
-    <li><a href="about.html">About us</a></li>
-    <li><a href="services.html">Our services</a></li>
-    <li><a href="https://www.youtube.com/@AllawahChurchOnline/streams" target="_blank" rel="noopener">Watch Online</a></li>
-    <li><a href="connect.html" class="nav-cta" aria-current="page">Connect with us</a></li>
-  </ul></nav>
+  <button type="button" class="sh-burger" id="menuBtn" aria-expanded="false" aria-controls="siteMenu" aria-label="Open menu"><i></i><i></i><i></i></button>
 </header>
+<nav class="mnu" id="siteMenu" aria-label="Main menu" hidden>
+  <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About us</a></li><li><a href="services.html">Our services</a></li><li><a href="https://www.youtube.com/@AllawahChurchOnline/streams" target="_blank" rel="noopener">Watch Online</a></li><li><a href="connect.html" aria-current="page">Connect with us</a></li></ul>
+</nav>
 
 <main>
 <section class="page-hero">
