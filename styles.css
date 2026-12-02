@@ -50,13 +50,32 @@ body.menu-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.mnu,.sh-burger i{transition:none}}
 
 /* ===== hero ===== */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 110px;background:linear-gradient(180deg,rgba(0,0,0,.66),rgba(0,0,0,.36) 45%,rgba(0,0,0,.6)),url(images/hero.jpg) center 70%/cover no-repeat,#0B0614}
-@media (max-width:760px){.hero{background-image:linear-gradient(180deg,rgba(0,0,0,.66),rgba(0,0,0,.36) 45%,rgba(0,0,0,.6)),url(images/hero-mobile.jpg);background-position:center bottom}}
+/* Desktop: photo pinned so the lit cross sits below the words */
+.hero{position:relative;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.4) 38%,rgba(0,0,0,.12) 62%,rgba(0,0,0,.55)),url(images/hero.jpg) 50% calc(560px - 74vw)/100% auto no-repeat,#0B0614}
+.hero-bg{display:none}
+.hero-in{position:relative;min-height:max(820px,100vh);display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(64px + 52px) 24px 120px}
+.hero .h1{font-size:clamp(44px,7.2vw,112px)}
 .hero .btns{justify-content:center}
-.hero-meta{margin:24px auto 0;font-size:clamp(16px,1.6vw,19px);color:#E0E0E0;max-width:34em}
+.hero-meta{margin:22px auto 0;font-size:clamp(16px,1.6vw,19px);color:#E0E0E0;max-width:34em}
+/* Phones: the photo stays put while the page slides up over it */
+@media (max-width:760px){
+  .hero{background:#10081E}
+  .hero-bg{display:block;position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,.35) 42%,rgba(0,0,0,.08) 62%,rgba(0,0,0,.5)),url(images/hero-mobile.jpg) 50% 100%/cover no-repeat}
+  .hero-in{z-index:1;min-height:100vh;min-height:100svh;padding:calc(64px + env(safe-area-inset-top) + 34px) 18px 90px}
+  .hero::after{content:"";display:block;height:30vh;height:30svh}
+  .hero .kicker{font-size:12px}
+  .hero .btns{flex-wrap:nowrap;gap:10px;margin-top:26px}
+  .hero .btn{min-height:48px;padding:12px 18px;font-size:15px;gap:8px}
+  main>section:not(.hero){position:relative;z-index:1}
+}
+#top~.sec:not(.light):not(.xmas-sec):not(.nights){background-color:#000}
 .scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#D6D6D6;text-decoration:none}
 .scroll-cue svg{width:22px;height:22px;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(5px)}}
+/* hero words rise in one after another on load */
+.intro{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-in .intro:nth-child(2){animation-delay:.12s}.hero-in .intro:nth-child(3){animation-delay:.26s}.hero-in .intro:nth-child(4){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 
 /* ===== Christmas link card ===== */
 .xmas-sec{background:#fff;color:#1A1A1A}
@@ -176,6 +195,6 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:600;color
 
 /* photos fade from black & white to colour as they scroll into view */
 .cz{filter:grayscale(1);transition:filter .6s ease}.cz.color{filter:none}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease-out,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(32px);transition:opacity 1s ease-out,transform 1s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.cz,.xmas-card,.btn{transition:none}.scroll-cue svg{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro{animation:none}.rv{opacity:1;transform:none;transition:none}.cz,.xmas-card,.btn{transition:none}.scroll-cue svg{animation:none}}
