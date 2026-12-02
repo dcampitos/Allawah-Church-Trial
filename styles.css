@@ -51,10 +51,10 @@ body.menu-open{overflow:hidden}
 
 /* ===== hero ===== */
 /* Desktop: photo pinned so the lit cross sits below the words */
-.hero{position:relative;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.4) 38%,rgba(0,0,0,.12) 62%,rgba(0,0,0,.55)),url(images/hero.jpg) 50% calc(560px - 74vw)/100% auto no-repeat,#0B0614}
+.hero{position:relative;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.4) 38%,rgba(0,0,0,.12) 62%,rgba(0,0,0,.55)),url(images/hero.jpg) 50% calc(58vh - 73.6vw)/100% auto no-repeat,#0B0614}
 .hero-bg{display:none}
-.hero-in{position:relative;min-height:max(820px,100vh);display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(64px + 52px) 24px 120px}
-.hero .h1{font-size:clamp(44px,7.2vw,112px)}
+.hero-in{position:relative;min-height:max(640px,100vh);display:flex;flex-direction:column;align-items:center;text-align:center;padding:max(110px,calc(29vh - 118px)) 24px 120px}
+.hero .h1{font-size:clamp(44px,5.6vw,120px);line-height:.92}
 .hero .btns{justify-content:center}
 .hero-meta{margin:22px auto 0;font-size:clamp(16px,1.6vw,19px);color:#E0E0E0;max-width:34em}
 /* Phones: the photo stays put while the page slides up over it */
