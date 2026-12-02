@@ -139,7 +139,11 @@ body.menu-open{overflow:hidden}
 .foot-grid img{height:80px;width:auto}
 .foot-grid a{display:inline-flex;align-items:center;min-height:36px;color:#D6D6D6}
 .foot-links{display:flex;flex-direction:column}
-.foot-copy{margin-top:40px;padding-top:18px;border-top:1px solid #262626;font-size:13px;color:#8A8A8A;text-align:left}
+.foot-copy{margin-top:40px;padding-top:18px;border-top:1px solid #262626;font-size:13px;color:#8A8A8A;text-align:left;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.foot-icons{display:flex;gap:4px;margin:0 -12px}
+.foot-icons a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#fff;opacity:.6;transition:opacity .2s}
+.foot-icons a:hover{opacity:1}
+.foot-icons svg{width:20px;height:20px}
 
 /* ===== inner pages ===== */
 .page-hero{padding:calc(64px + clamp(56px,8vw,110px)) clamp(20px,4vw,32px) clamp(56px,7vw,90px)}
