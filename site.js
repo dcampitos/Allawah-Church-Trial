@@ -1,5 +1,27 @@
 /* Allawah Church — trial site scripts */
 (function () {
+  // Home header is see-through over the photo, then turns solid once you scroll
+  var shOver = document.querySelector('.sh.over');
+  if (shOver) {
+    var onScroll = function () { shOver.classList.toggle('solid', window.scrollY > 40); };
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  // The yellow roof: lifts on mouse-over (CSS), wiggles when clicked or tapped,
+  // and on touch screens bounces once the first time it scrolls into view
+  document.querySelectorAll('.roof').forEach(function (r) {
+    r.addEventListener('click', function () {
+      r.classList.remove('tap', 'bounce'); void r.offsetWidth; r.classList.add('tap');
+    });
+    r.addEventListener('animationend', function () { r.classList.remove('tap', 'bounce'); });
+  });
+  if ('IntersectionObserver' in window && window.matchMedia('(hover: none)').matches) {
+    var roofIO = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (e.isIntersecting) { var r = e.target; setTimeout(function () { r.classList.add('bounce'); }, 450); roofIO.unobserve(r); }
+    }); }, { threshold: 1, rootMargin: '0px 0px -15% 0px' });
+    document.querySelectorAll('.roof').forEach(function (r) { roofIO.observe(r); });
+  }
+
   // Full-screen menu
   var btn = document.getElementById('menuBtn'), menu = document.getElementById('siteMenu');
   if (btn && menu) {
@@ -53,7 +75,7 @@
     document.querySelectorAll('.cz').forEach(function (el) { cio.observe(el); });
     // Sections fade up as they scroll into view; items in a row arrive one after another
     var GROUPS = '.split,.cards,.grid3,.people,.mosaic,.socials,.values,.xp-hl,.facts,.btns';
-    document.querySelectorAll('main > section:not(.hero)').forEach(function (sec) {
+    document.querySelectorAll('main > section:not(.hero):not(.h2o)').forEach(function (sec) {
       var wrap = sec.querySelector(':scope > .wrap') || sec;
       [].forEach.call(wrap.children, function (el, i) {
         if (el.matches(GROUPS) && el.children.length > 1) {
