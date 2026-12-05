@@ -258,7 +258,7 @@ html{scroll-padding-top:96px}
 .cta-row:hover .chev{transform:translateX(8px)}
 
 /* hero */
-.h2o{position:relative;min-height:max(620px,min(100vh,62vw));display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(35,31,32,.52),rgba(35,31,32,.52)),var(--bg) center 60%/cover no-repeat,var(--dark)}
+.h2o{position:relative;min-height:max(620px,min(100vh,62vw));display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(35,31,32,.52),rgba(35,31,32,.52)),var(--bg) center 40%/cover no-repeat,var(--dark)}
 .h2o-in{padding:120px 20px 80px}
 .wordmark{margin:0;font-family:Lato,sans-serif;font-weight:700;font-size:clamp(58px,9.2vw,150px);line-height:.95;letter-spacing:-.005em;color:#fff;text-transform:none}
 .tagline{margin:.08em 0 0;font-weight:700;font-size:clamp(22px,3.3vw,52px);line-height:1.1}
@@ -293,7 +293,7 @@ html{scroll-padding-top:96px}
 .xm-stripe{position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(135deg,#8F2124 0 18px,#fff 18px 26px,#334F1F 26px 44px,#fff 44px 52px)}
 
 /* belong */
-.band-photo{position:relative;min-height:clamp(520px,56vw,800px);display:flex;align-items:flex-start;background:linear-gradient(rgba(20,18,19,.55),rgba(20,18,19,.55)),var(--bg) center 35%/cover no-repeat,var(--dark);filter:none}
+.band-photo{position:relative;min-height:clamp(520px,56vw,800px);display:flex;align-items:flex-start;background:linear-gradient(rgba(20,18,19,.55),rgba(20,18,19,.55)),var(--bg) 50% 30%/cover no-repeat,var(--dark);filter:none}
 .band-photo::before{content:"";position:absolute;inset:0;background:inherit;filter:grayscale(1);z-index:0}
 .band-in{position:relative;z-index:1;width:100%;padding:clamp(70px,6.8vw,96px) clamp(24px,6.3vw,90px)}
 .band-in .sub:first-of-type{margin-top:clamp(18px,2vw,30px)}
@@ -324,7 +324,7 @@ html{scroll-padding-top:96px}
 
 /* ---------- phones & small tablets ---------- */
 @media (max-width:899px){
-  .h2o{min-height:100svh}
+  .h2o{min-height:100svh;background-image:linear-gradient(rgba(35,31,32,.52),rgba(35,31,32,.52)),url(images/hero-band-mobile.jpg);background-position:center,52% 50%}
   .h2o-in{padding:110px 16px 70px;width:100%}
   .wordmark{font-size:min(13vw,92px)}
   .tagline{font-size:min(6.2vw,40px)}
