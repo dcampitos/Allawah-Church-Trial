@@ -202,7 +202,8 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:600;color
 .xp-logo-wrap{position:relative;max-width:640px;margin:0 auto}
 
 /* photos fade from black & white to colour as they scroll into view */
-.cz{filter:grayscale(1);transition:filter .6s ease}.cz.color{filter:none}
+.cz{filter:grayscale(1);transition:filter .8s ease}.cz.color{filter:none}
+.rv.cz{transition:opacity 1s ease-out,transform 1s cubic-bezier(.2,.7,.2,1),filter .8s ease}
 .rv{opacity:0;transform:translateY(32px);transition:opacity 1s ease-out,transform 1s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro{animation:none}.rv{opacity:1;transform:none;transition:none}.cz,.xmas-card,.btn{transition:none}.scroll-cue svg{animation:none}}

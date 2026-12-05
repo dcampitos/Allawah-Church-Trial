@@ -74,13 +74,18 @@
     }); }, { threshold: thr });
     document.querySelectorAll('.cz').forEach(function (el) { cio.observe(el); });
     // Sections fade up as they scroll into view; items in a row arrive one after another
+    // delay only the fade-up; the black & white to colour change always starts straight away
+    var stagger = function (el, ms) {
+      el.classList.add('rv');
+      el.style.transitionDelay = el.classList.contains('cz') ? ms + 'ms,' + ms + 'ms,0s' : ms + 'ms';
+    };
     var GROUPS = '.split,.cards,.grid3,.people,.mosaic,.socials,.values,.xp-hl,.facts,.btns';
     document.querySelectorAll('main > section:not(.hero):not(.h2o)').forEach(function (sec) {
       var wrap = sec.querySelector(':scope > .wrap') || sec;
       [].forEach.call(wrap.children, function (el, i) {
         if (el.matches(GROUPS) && el.children.length > 1) {
-          [].forEach.call(el.children, function (c, k) { c.classList.add('rv'); c.style.transitionDelay = Math.min(k, 6) * 100 + 'ms'; });
-        } else { el.classList.add('rv'); el.style.transitionDelay = Math.min(i, 6) * 110 + 'ms'; }
+          [].forEach.call(el.children, function (c, k) { stagger(c, Math.min(k, 6) * 100); });
+        } else { stagger(el, Math.min(i, 6) * 110); }
       });
     });
     var rio = new IntersectionObserver(function (es) { es.forEach(function (e) {
