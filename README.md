@@ -14,3 +14,14 @@ A condensed trial version of the Allawah Community Church website. It does **not
 Settings → Pages → Source "Deploy from a branch" → `main` / `(root)` → Save. Live in about a minute at `https://dcampitos.github.io/<repo-name>/`.
 
 Pages include `noindex` so Google won't list the trial alongside the real site.
+
+## Home page photos (client mock, Dec 2026)
+| Section | Photo |
+|---|---|
+| Hero | `images/hero-band.jpg` (computer), `images/hero-band-mobile.jpg` (phone) |
+| Sunday Gatherings | `images/sunday-chat.jpg` |
+| Allawah Nights | `images/allawah-nights-hd.jpg` |
+| A place to belong | `images/belong-bw.jpg` |
+| Jesus at the centre | **still to come**: cross on the hill (stand-in: `images/bible-study.jpg`) |
+
+Colours from the mock: yellow `#F6BC28`, dark `#231F20`, mission band `#D8A523`, "Christ" grey `#3B3E40`, events red `#952C2C`, chevrons `#EDB538`.
