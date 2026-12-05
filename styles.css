@@ -325,9 +325,13 @@ html{scroll-padding-top:96px}
 
 /* ---------- phones & small tablets ---------- */
 @media (max-width:899px){
-  /* phone: full first screen; the photo sits wider in the lower part and fades into the dark top behind the name */
-  .h2o{min-height:100vh;min-height:100svh;align-items:flex-start;background:linear-gradient(180deg,#231F20 0,#231F20 34%,rgba(35,31,32,.75) 42%,rgba(35,31,32,.45) 56%,rgba(35,31,32,.4) 100%),var(--bg) 60% 100%/auto 68% no-repeat,#231F20}
-  .h2o-in{padding:calc(84px + 9svh) 16px 70px;width:100%}
+  /* phone: name at the top over a soft blurred fade, band in the middle, buttons below their feet */
+  .h2o{min-height:100vh;min-height:100svh;align-items:flex-start;background:linear-gradient(180deg,#231F20 0,#231F20 calc(100% - 92px - 108vw),rgba(35,31,32,.55) calc(100% - 92px - 84vw),rgba(35,31,32,.15) calc(100% - 92px - 58vw),rgba(35,31,32,.15) calc(100% - 92px - 18vw),#231F20 calc(100% - 92px)),url(images/hero-band-mobile.jpg) 50% calc(100% - 92px)/100% auto no-repeat,#231F20}
+  .h2o::before{content:"";position:absolute;left:0;right:0;top:calc(100% - 92px - 108vw);height:52vw;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent);mask-image:linear-gradient(180deg,#000 35%,transparent);pointer-events:none}
+  .h2o-in{position:static}
+  .h2o-in>*{position:relative;z-index:1}
+  .h2o .pills{position:absolute;left:16px;right:16px;width:auto;bottom:max(24px,env(safe-area-inset-bottom));margin:0 auto}
+  .h2o-in{padding:max(calc(84px + 5svh),calc((100svh - 8px - 108vw) / 2 - 40px)) 16px 120px;width:100%}
   .wordmark{font-size:min(13vw,92px)}
   .tagline{font-size:min(6.2vw,40px)}
   .h2o .pill{min-width:0;flex:1 1 0;padding:.5em .6em;font-size:17px}
