@@ -331,7 +331,7 @@ html{scroll-padding-top:96px}
   .h2o-in{position:static}
   .h2o-in>*{position:relative;z-index:1}
   .h2o .pills{position:absolute;left:16px;right:16px;width:auto;bottom:max(24px,env(safe-area-inset-bottom));margin:0 auto}
-  .h2o-in{padding:calc(84px + 25svh) 16px 120px;width:100%}
+  .h2o-in{padding:max(calc(84px + 2svh),calc(100svh - 92px - 108vw - 52px)) 16px 120px;width:100%}
   .wordmark{font-size:min(13vw,92px)}
   .tagline{font-size:min(6.2vw,40px)}
   .h2o .pill{min-width:0;flex:1 1 0;padding:.5em .6em;font-size:17px}
