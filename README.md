@@ -24,4 +24,4 @@ Pages include `noindex` so Google won't list the trial alongside the real site.
 | A place to belong | `images/belong-bw.jpg` |
 | Jesus at the centre | **still to come**: cross on the hill (stand-in: `images/bible-study.jpg`) |
 
-Colours from the mock: yellow `#F6BC28`, dark `#231F20`, mission band `#D8A523`, "Christ" grey `#3B3E40`, events red `#952C2C`, chevrons `#EDB538`.
+Colours from the mock: yellow `#F6BC28`, dark `#000000`, mission band `#D8A523`, "Christ" grey `#3B3E40`, events red `#952C2C`, chevrons `#EDB538`.

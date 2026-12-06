@@ -1,7 +1,7 @@
 /* Allawah Church — trial site (condensed). One stylesheet for every page. */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
-body{margin:0;background:#231F20;color:#fff;font-family:"Segoe UI","Noto Sans",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.6;overflow-x:clip}
+body{margin:0;background:#000000;color:#fff;font-family:"Segoe UI","Noto Sans",system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.6;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 [hidden]{display:none!important}
@@ -32,7 +32,7 @@ a{color:inherit}
 .arrow:hover i{transform:translateX(3px)}
 
 /* ===== header + full-screen menu ===== */
-.sh{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:env(safe-area-inset-top) max(18px,calc((100% - 1320px)/2)) 0;background:#231F20;box-sizing:content-box;transition:background .3s}
+.sh{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;padding:env(safe-area-inset-top) max(18px,calc((100% - 1320px)/2)) 0;background:#000000;box-sizing:content-box;transition:background .3s}
 .sh-logo{line-height:0;flex:none}.sh-logo img{height:44px;width:auto}
 .sh-burger{position:relative;width:48px;height:48px;margin-right:-8px;background:none;border:0;color:#fff;cursor:pointer;flex:none}
 .sh-burger i{position:absolute;left:10px;right:10px;height:2px;background:currentColor;transition:transform .3s,opacity .2s,top .3s}
@@ -41,7 +41,7 @@ a{color:inherit}
 .menu-open .sh-burger i:nth-child(2){opacity:0}
 .menu-open .sh-burger i:nth-child(3){top:23px;transform:rotate(-45deg)}
 .menu-open .sh-logo{visibility:hidden}
-.mnu{position:fixed;inset:0;z-index:55;background:#231F20;padding:calc(64px + env(safe-area-inset-top) + 28px) max(18px,calc((100% - 1280px)/2)) 40px;overflow-y:auto;opacity:0;transition:opacity .25s}
+.mnu{position:fixed;inset:0;z-index:55;background:#000000;padding:calc(64px + env(safe-area-inset-top) + 28px) max(18px,calc((100% - 1280px)/2)) 40px;overflow-y:auto;opacity:0;transition:opacity .25s}
 .mnu.show{opacity:1}
 .mnu ul{list-style:none;margin:0;padding:0}
 .mnu a{display:inline-flex;align-items:center;min-height:52px;font-size:clamp(18px,2.4vw,26px);font-weight:500;letter-spacing:.02em;text-decoration:none;color:#fff}
@@ -156,7 +156,7 @@ body.menu-open{overflow:hidden}
 .item p{margin:8px 0 0;font-size:16px}
 .dark .item{border-top:1px solid #2E2E2E}
 .dark .item p{color:#A8A8A8}.light .item p{color:#444}
-.subnav{position:sticky;top:64px;z-index:40;background:#231F20;border-bottom:1px solid #262626;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 max(12px,calc((100% - 1280px)/2))}
+.subnav{position:sticky;top:64px;z-index:40;background:#000000;border-bottom:1px solid #262626;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 max(12px,calc((100% - 1280px)/2))}
 .subnav::-webkit-scrollbar{display:none}
 .subnav a{flex:none;display:inline-flex;align-items:center;min-height:52px;padding:0 14px;font-weight:700;font-size:14px;text-decoration:none;color:#9A9A9A;text-transform:uppercase;letter-spacing:.05em}
 .subnav a:hover{color:#fff}
@@ -211,10 +211,10 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:600;color
 
 /* =====================================================================
    HOME v2 — client mock (Dec 2026)
-   Colours taken from the mock: yellow #F6BC28 · dark #231F20 · mission band #D8A523
+   Colours taken from the mock: yellow #F6BC28 · dark #000000 · mission band #D8A523
    · "Christ" grey #3B3E40 · events red #952C2C · chevrons #EDB538
    ===================================================================== */
-:root{--y:#F6BC28;--dark:#231F20;--band:#D8A523;--ink2:#3B3E40;--red:#952C2C;--chev:#EDB538}
+:root{--y:#F6BC28;--dark:#000000;--band:#D8A523;--ink2:#3B3E40;--red:#952C2C;--chev:#EDB538}
 .y{color:var(--y)}
 
 /* header: links visible on computers, menu icon on phones; see-through over the home photo */
@@ -227,7 +227,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:600;color
 .sh-links a[aria-current="page"]{border-bottom-color:var(--y)}
 @media (min-width:900px){.sh-links{display:block}.sh-burger{display:none}.sh{height:104px}.sh-logo img{height:74px}}
 .sh.over{background:transparent}
-.sh.over.solid{background:#231F20}
+.sh.over.solid{background:#000000}
 .mnu{padding-top:calc(84px + env(safe-area-inset-top) + 24px)}
 @media (min-width:900px){.mnu{display:none!important}}
 .page-hero{padding-top:calc(104px + clamp(48px,7vw,96px))}
@@ -259,7 +259,7 @@ html{scroll-padding-top:96px}
 .cta-row:hover .chev{transform:translateX(8px)}
 
 /* hero */
-.h2o{position:relative;min-height:max(560px,min(100vh,66.6vw));display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(35,31,32,.52),rgba(35,31,32,.52)),var(--bg) 50% 60%/cover no-repeat,var(--dark)}
+.h2o{position:relative;min-height:max(560px,min(100vh,66.6vw));display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(0,0,0,.52),rgba(0,0,0,.52)),var(--bg) 50% 60%/cover no-repeat,var(--dark)}
 .h2o-in{padding:120px 20px 80px}
 .wordmark{margin:0;font-family:Lato,sans-serif;font-weight:900;font-size:clamp(58px,9.2vw,150px);line-height:.95;letter-spacing:-.005em;color:#fff;text-transform:none}
 .tagline{margin:.08em 0 0;font-weight:700;font-size:clamp(22px,3.3vw,52px);line-height:1.1}
@@ -318,7 +318,7 @@ html{scroll-padding-top:96px}
 .collage{background:var(--dark);padding-bottom:clamp(60px,8vw,120px)}
 .collage .mosaic{margin-top:0;gap:4px}
 .collage .mosaic div{border-radius:0;position:relative}
-.collage .mosaic div::after{content:"";position:absolute;inset:0;background:rgba(35,31,32,.22)}
+.collage .mosaic div::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.22)}
 .socials-wrap{padding:0 20px}
 .collage .socials{margin-top:clamp(56px,7vw,110px)}
 .foot{background:var(--dark);border-top:0;margin-top:0}
@@ -326,7 +326,7 @@ html{scroll-padding-top:96px}
 /* ---------- phones & small tablets ---------- */
 @media (max-width:899px){
   /* phone: name at the top over a soft blurred fade, band in the middle, buttons below their feet */
-  .h2o{min-height:100vh;min-height:100svh;align-items:flex-start;background:linear-gradient(180deg,#231F20 0,#231F20 calc(100% - 92px - 108vw),rgba(35,31,32,.55) calc(100% - 92px - 84vw),rgba(35,31,32,.15) calc(100% - 92px - 58vw),rgba(35,31,32,.15) calc(100% - 92px - 18vw),#231F20 calc(100% - 92px)),url(images/hero-band-mobile.jpg) 50% calc(100% - 92px)/100% auto no-repeat,#231F20}
+  .h2o{min-height:100vh;min-height:100svh;align-items:flex-start;background:linear-gradient(180deg,#000000 0,#000000 calc(100% - 92px - 108vw),rgba(0,0,0,.55) calc(100% - 92px - 84vw),rgba(0,0,0,.15) calc(100% - 92px - 58vw),rgba(0,0,0,.15) calc(100% - 92px - 18vw),#000000 calc(100% - 92px)),url(images/hero-band-mobile.jpg) 50% calc(100% - 92px)/100% auto no-repeat,#000000}
   .h2o::before{content:"";position:absolute;left:0;right:0;top:calc(100% - 92px - 108vw);height:52vw;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent);mask-image:linear-gradient(180deg,#000 35%,transparent);pointer-events:none}
   .h2o-in{position:static}
   .h2o-in>*{position:relative;z-index:1}
@@ -351,7 +351,7 @@ html{scroll-padding-top:96px}
 }
 @media (prefers-reduced-motion:reduce){.roof,.roof.tap,.roof.bounce,.chev{animation:none;transition:none}}
 .family{position:relative;aspect-ratio:16/9;max-height:90vh;width:100%;background:url(images/church-family.jpg) 50% 62%/cover no-repeat,#111}
-.family::after{content:"";position:absolute;inset:0;background:rgba(35,31,32,.22)}
+.family::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.22)}
 @media (max-width:899px){.family{aspect-ratio:4/3}}
 /* Allawah Nights photo: keep the projected "ALLAWAH NIGHTS" sign in frame */
 .nights-pic{background-position:50% 6%}
