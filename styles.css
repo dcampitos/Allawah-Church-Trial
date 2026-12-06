@@ -356,3 +356,6 @@ html{scroll-padding-top:96px}
 /* Allawah Nights photo: keep the projected "ALLAWAH NIGHTS" sign in frame */
 .nights-pic{background-position:50% 6%}
 @media (max-width:899px){.duo-pic.nights-pic{background-position:50% 16%}}
+/* footer: icon beside each social link */
+.foot-links a.soc{gap:12px}
+.foot-links a.soc svg{width:20px;height:20px;flex:none;opacity:.85}
