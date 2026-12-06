@@ -22,6 +22,28 @@
     document.querySelectorAll('.roof').forEach(function (r) { roofIO.observe(r); });
   }
 
+  // Sub-menu (About Us, Our Gatherings): highlight the section on screen and keep its link in view
+  var sub = document.querySelector('.subnav');
+  if (sub) {
+    var links = [].slice.call(sub.querySelectorAll('a[href^="#"]'));
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var current = null;
+    var spy = function () {
+      var line = sub.getBoundingClientRect().bottom + 40, idx = -1;
+      secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) idx = i; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = secs.length - 1;
+      var a = links[idx] || null;
+      if (a === current) return;
+      if (current) current.classList.remove('on');
+      current = a;
+      if (a) {
+        a.classList.add('on');
+        sub.scrollTo({ left: a.offsetLeft - (sub.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+      }
+    };
+    spy(); window.addEventListener('scroll', spy, { passive: true }); window.addEventListener('resize', spy);
+  }
+
   // Full-screen menu
   var btn = document.getElementById('menuBtn'), menu = document.getElementById('siteMenu');
   if (btn && menu) {
