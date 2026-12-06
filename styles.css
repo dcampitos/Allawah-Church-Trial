@@ -355,4 +355,4 @@ html{scroll-padding-top:96px}
 @media (max-width:899px){.family{aspect-ratio:4/3}}
 /* Allawah Nights photo: keep the projected "ALLAWAH NIGHTS" sign in frame */
 .nights-pic{background-position:50% 6%}
-@media (max-width:899px){.duo-pic.nights-pic{aspect-ratio:4/5;background-position:50% 12%}}
+@media (max-width:899px){.duo-pic.nights-pic{background-position:50% 16%}}
