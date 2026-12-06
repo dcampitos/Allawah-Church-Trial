@@ -353,3 +353,6 @@ html{scroll-padding-top:96px}
 .family{position:relative;aspect-ratio:16/9;max-height:90vh;width:100%;background:url(images/church-family.jpg) 50% 62%/cover no-repeat,#111}
 .family::after{content:"";position:absolute;inset:0;background:rgba(35,31,32,.22)}
 @media (max-width:899px){.family{aspect-ratio:4/3}}
+/* Allawah Nights photo: keep the projected "ALLAWAH NIGHTS" sign in frame */
+.nights-pic{background-position:50% 6%}
+@media (max-width:899px){.duo-pic.nights-pic{aspect-ratio:4/5;background-position:50% 12%}}
