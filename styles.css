@@ -379,3 +379,78 @@ html:has(.subnav){scroll-padding-top:150px}
 .pill-share{background:none;cursor:pointer;gap:10px}
 .pill-share svg{width:.95em;height:.95em}
 @media (max-width:899px){.pill-row{justify-content:flex-start}}
+
+/* =====================================================================
+   INNER PAGES v2 — client mocks (About Us, Our Gatherings, Plan your visit)
+   light #EEEDE7 · heading grey #3B3E40 · yellow #F6BC28 · hero yellow #FFBD59
+   ===================================================================== */
+:root{--lt:#EEEDE7;--o:#FFBD59}
+.ip{font-family:"Segoe UI","Noto Sans",sans-serif;background:var(--lt);color:#111}
+.o{color:var(--o)}.o2{color:var(--o)}
+/* photo hero */
+.ph{position:relative;min-height:clamp(420px,56vw,820px);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),var(--bg) var(--pos,center)/cover no-repeat,#141414}
+.ph-in{padding:120px 20px 60px}
+.ph-t{margin:0;font-weight:700;font-size:clamp(48px,8vw,118px);line-height:1;letter-spacing:-.01em}
+.ph-s{margin:.35em 0 0;font-weight:700;font-size:clamp(22px,3vw,40px)}
+#services-dummy{}
+/* light content */
+.lt{background:var(--lt);padding:clamp(48px,5vw,72px) 0 clamp(56px,6vw,90px)}
+.lt-alt{background:#E5E3DC}
+.narrow{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5.6vw,64px)}
+.wide{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5.6vw,64px)}
+.lt-p{margin:0 0 1em;font-weight:300;font-size:clamp(18px,2.1vw,27px);line-height:1.55;text-align:justify;hyphens:none}
+.lt-p a{color:inherit;text-underline-offset:4px}
+.narrow-p{max-width:46em;text-align:left}
+.lt-gap{margin-top:clamp(40px,5vw,70px)}
+.ab{margin:clamp(44px,5.2vw,74px) 0 clamp(16px,2vw,26px);font-weight:700;font-size:clamp(34px,4.6vw,62px);line-height:1.05;color:#3B3E40;letter-spacing:-.005em}
+.lt .narrow>.ab:first-child,.wide>.ab:first-child{margin-top:0}
+.ab-when{margin:-.4em 0 .6em;font-weight:700;font-size:clamp(20px,2.3vw,30px);color:#111}
+.ab+.ab-when{margin-top:calc(-1 * clamp(8px,1vw,14px))}
+.pill.dk{border-color:#3B3E40;color:#3B3E40;font-family:Lato,sans-serif;font-weight:700}
+.pill.dk:hover{background:#3B3E40;color:#fff}
+.lt-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(28px,4vw,56px)}
+/* gatherings tiles */
+.lt-intro{padding-bottom:clamp(30px,4vw,60px)}
+.g-tile{display:grid;grid-template-columns:47% 53%;min-height:clamp(420px,52vw,640px);background:var(--lt)}
+.g-tile.flip .g-pic{order:-1}
+.g-txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(40px,5vw,72px) clamp(24px,5.4vw,72px) clamp(40px,5vw,72px) clamp(24px,4.4vw,56px)}
+.g-tile.flip .g-txt{padding-left:clamp(24px,6.4vw,80px)}
+.g-h{margin:0;font-weight:700;text-transform:uppercase;font-size:clamp(38px,4.8vw,64px);line-height:1;color:#3B3E40}
+.g-when{margin:clamp(14px,1.8vw,24px) 0 0;font-weight:700;font-size:clamp(19px,2.2vw,28px);color:#3B3E40}
+.g-p{margin:clamp(22px,3vw,40px) 0 0;font-weight:300;font-size:clamp(18px,2.1vw,27px);line-height:1.55;max-width:17em;text-align:justify}
+.g-txt .pill{margin-top:clamp(34px,5vw,70px)}
+.g-pic{background:#ccc center/cover no-repeat;min-height:300px}
+.lt-cta{padding:clamp(56px,7vw,90px) 0}
+.cta-h{margin:0 0 22px;font-weight:700;font-size:clamp(22px,2.6vw,32px);color:#111}
+/* pastoral team on light */
+.ip .people .ph-img{aspect-ratio:4/5;border-radius:8px;background:#ccc center/cover no-repeat}
+.ip .people .nm{color:#111}.ip .people .rl{color:#3B3E40}.ip .people p{color:#333}
+/* safe ministry on light */
+.safe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px;margin-top:clamp(24px,3vw,40px)}
+.safe-item{border-top:2px solid #3B3E40;padding:20px 0 28px}
+.safe-item h3{margin:0;font-size:clamp(19px,1.8vw,23px);font-weight:700;color:#3B3E40}
+.safe-item p{margin:8px 0 0;font-size:17px;line-height:1.55;color:#333;font-weight:300}
+.safe-note{margin-top:28px;padding:22px 24px;border:2px solid #3B3E40;border-radius:10px;max-width:46em}
+.safe-note p{margin:0;font-size:17px}.safe-note a{color:inherit}
+/* watch online band */
+.watch{background:#141414;color:#fff;text-align:center;padding:clamp(80px,10vw,150px) 20px clamp(40px,5vw,70px)}
+.watch-h{margin:0;font-weight:700;text-transform:uppercase;font-size:clamp(44px,6.4vw,90px);line-height:1}
+.watch-p{margin:22px 0 0;color:#BDBDBD;font-size:clamp(16px,1.6vw,20px)}
+.watch-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+/* socials band + footer label */
+.soc-band{background:#141414;padding:clamp(56px,7vw,100px) 20px clamp(20px,3vw,40px)}
+.soc-band .socials{margin-top:0}
+.foot-lbl{color:#fff}
+.ip .subnav{top:84px}
+@media (min-width:900px){.ip .subnav{top:104px}}
+/* phones */
+@media (max-width:899px){
+  .lt-p,.g-p{text-align:left}
+  .g-tile,.g-tile.flip{grid-template-columns:1fr;min-height:0}
+  .g-tile .g-pic,.g-tile.flip .g-pic{order:2;aspect-ratio:4/3;min-height:0}
+  .g-txt,.g-tile.flip .g-txt{padding:44px 22px 40px}
+  .g-p{max-width:none}
+  .ph-in{padding:110px 18px 50px}
+}
+.soc-band{color:#fff}
+.ph-t.caps{text-transform:uppercase}
