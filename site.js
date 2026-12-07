@@ -141,12 +141,55 @@
     });
   }
 
-  // Share button (Christmas page)
-  document.querySelectorAll('[data-share]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var data = { title: 'An Allawah Church Christmas', text: 'Christmas service — Sunday 20 Dec, 5pm at St George Christian School, Allawah. Everyone welcome!', url: location.href };
-      if (navigator.share) { navigator.share(data).catch(function () {}); }
-      else if (navigator.clipboard) { navigator.clipboard.writeText(data.url).then(function () { b.lastChild.textContent = 'Link copied'; }); }
+  // Share button (Christmas page): menu with link, image and copy options, as on the main site
+  document.querySelectorAll('[data-share]').forEach(function (sb) {
+    var wrap = sb.parentNode;
+    var url = new URL('christmas.html', location.href).href;
+    if (location.protocol === 'file:') url = 'https://dcampitos.github.io/Allawah-Church-Trial/christmas.html';
+    var title = 'An Allawah Church Christmas';
+    var text = 'Christmas service — Sunday 20 December, 5pm at St George Christian School, 67 Woids Ave, Allawah. Everyone welcome!';
+    var pop = document.createElement('div'); pop.className = 'share-pop'; pop.hidden = true;
+    pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Share this event');
+    pop.innerHTML = '<div class="share-pop-h">Share this event</div>';
+    var msg = document.createElement('div'); msg.className = 'share-msg'; msg.setAttribute('aria-live', 'polite');
+    var note = function (t) { msg.textContent = t; };
+    var copy = function (t, ok) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { note(ok); }, function () { note(t); });
+      else note(t);
+    };
+    var opt = function (label, sub, fn) {
+      var o = document.createElement('button'); o.type = 'button'; o.className = 'share-opt';
+      var bl = document.createElement('b'); bl.textContent = label;
+      var sp = document.createElement('span'); sp.textContent = sub;
+      o.appendChild(bl); o.appendChild(sp); o.addEventListener('click', fn); pop.appendChild(o);
+    };
+    opt('Send a link', 'Opens your phone\u2019s share menu', function () {
+      if (navigator.share) navigator.share({ title: title, text: text, url: url }).catch(function () {});
+      else copy(url, 'Link copied \u2014 paste it into a message');
     });
+    opt('Send as an image', 'Shares the Christmas invite picture', function () {
+      fetch('images/christmas-share.jpg').then(function (r) { return r.blob(); }).then(function (blob) {
+        var f = new File([blob], 'allawah-christmas.jpg', { type: blob.type || 'image/jpeg' });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) return navigator.share({ files: [f], title: title, text: text + ' ' + url });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'allawah-christmas.jpg';
+        document.body.appendChild(a); a.click(); a.remove();
+        note('Image saved \u2014 attach it to a message or post');
+      }).catch(function (e) { if (!e || e.name !== 'AbortError') note('Could not share the image on this device'); });
+    });
+    opt('Copy link', url.replace(/^https?:\/\//, ''), function () { copy(url, 'Link copied'); });
+    pop.appendChild(msg);
+    wrap.appendChild(pop);
+    var toggle = function (show) {
+      pop.hidden = !show; sb.setAttribute('aria-expanded', show ? 'true' : 'false');
+      if (show) {
+        note('');
+        // open below the button when there isn't room above it (under the sticky header)
+        var head = document.querySelector('.sh'), top = head ? head.getBoundingClientRect().bottom : 0;
+        pop.classList.toggle('below', sb.getBoundingClientRect().top - pop.offsetHeight - 16 < top);
+      }
+    };
+    sb.addEventListener('click', function (e) { e.stopPropagation(); toggle(pop.hidden); });
+    document.addEventListener('click', function (e) { if (!pop.hidden && !pop.contains(e.target) && !sb.contains(e.target)) toggle(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { toggle(false); sb.focus(); } });
   });
 })();
