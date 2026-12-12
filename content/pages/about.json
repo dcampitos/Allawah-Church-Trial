@@ -1,0 +1,141 @@
+{
+  "show": true,
+  "title": "About Us | Allawah Community Church",
+  "description": "What we believe, our pastoral team and our commitment to safe ministry at Allawah Community Church.",
+  "theme": "light",
+  "submenu": true,
+  "blocks": [
+    {
+      "_block": "photo_hero",
+      "show": true,
+      "title": "*About* Allawah",
+      "subtitle": "What we *believe*",
+      "capitals": false,
+      "image": "images/about-hero.jpg",
+      "image_position": "center 35%"
+    },
+    {
+      "_block": "text",
+      "show": true,
+      "anchor": "beliefs",
+      "menu_label": "What we believe",
+      "style": "normal",
+      "intro": "We're a Bible-believing church. Here's a summary of what we hold to — we'd love to talk through any of it with you.",
+      "items": [
+        {
+          "heading": "*About* God",
+          "text": "There is one eternal God who exists as Father, Son and Spirit — three persons in one God. He is sovereign over creation, revelation, redemption, judgement and the coming of His kingdom, and is worthy of all glory, honour and praise."
+        },
+        {
+          "heading": "*About* Humanity",
+          "text": "Men and women are made in God’s image, equal in dignity and together given care of creation. Since the Fall, everyone is sinful, guilty before God and under His judgement, and no one can turn to God unless His Spirit first works in them."
+        },
+        {
+          "heading": "*About* the Bible",
+          "text": "We know God because He has revealed Himself, and the Bible is that revelation. In its original words it is inspired by God, without error, and our highest authority for faith and life — sufficient to know God and to equip us to live for Him."
+        },
+        {
+          "heading": "*About* Jesus Christ",
+          "text": "Jesus was conceived by the Holy Spirit and born of the virgin Mary — fully God and fully human. He lived in perfect obedience, suffered and died for our sin, rose bodily on the third day, reigns over all, and will return in glory to judge the living and the dead."
+        },
+        {
+          "heading": "*About* Salvation",
+          "text": "Salvation is found only in Jesus. His death in our place removes the guilt, penalty and power of sin and wins victory over Satan. The Spirit enables us to repent and trust Christ, so salvation is all of God’s grace."
+        },
+        {
+          "heading": "*About* the Spirit",
+          "text": "The Holy Spirit is equal with the Father and the Son and lives in every true believer. He glorifies Jesus, helps us understand the Bible, grows His fruit in us, and gives gifts to serve and build up the church."
+        },
+        {
+          "heading": "*About* the Church",
+          "text": "The church is God’s people gathered around Christ and His word, bearing witness to Him and His rule. Men and women both use their gifts to build the church in love, with distinct and complementary roles in leadership, as in marriage."
+        }
+      ],
+      "outro": "Allawah Church is part of Christian Community Churches of Australia (CCCAust), a national network of independent evangelical churches united by a shared commitment to Jesus, the Bible and sharing God's love with our communities.\n\nFor the full statement of our beliefs, [contact us](connect.html)."
+    },
+    {
+      "_block": "people",
+      "show": true,
+      "anchor": "leaders",
+      "menu_label": "Pastoral team",
+      "heading": "*Pastoral* Team",
+      "intro": "Real people who love Jesus and love this church family — we'd love to meet you over a coffee after the service.",
+      "people": [
+        {
+          "name": "Roy Gomez",
+          "role": "Pastoral Team",
+          "photo": "images/pastor-roy.jpg",
+          "bio": "",
+          "show": true
+        },
+        {
+          "name": "Reyes Vasquez",
+          "role": "Pastoral Team",
+          "photo": "images/pastor-reyes.jpg",
+          "bio": "",
+          "show": true
+        },
+        {
+          "name": "Italo Bustamante",
+          "role": "Pastoral Team",
+          "photo": "images/pastor-italo.jpg",
+          "bio": "",
+          "show": true
+        },
+        {
+          "name": "China Reweti",
+          "role": "Pastoral Team",
+          "photo": "images/pastor-china.jpg",
+          "bio": "",
+          "show": true
+        },
+        {
+          "name": "Darrien Conley",
+          "role": "Youth & Young Adults Pastor",
+          "photo": "images/pastor-darrien.jpg",
+          "bio": "",
+          "show": true
+        }
+      ]
+    },
+    {
+      "_block": "points",
+      "show": true,
+      "anchor": "safe-ministry",
+      "menu_label": "Safe ministry",
+      "heading": "*Safe* Ministry",
+      "intro": "We are committed to a child safe, child friendly environment that honours God, so every child and young person under 18 in our programs has a safe and positive experience.",
+      "points": [
+        {
+          "title": "Prevent harm",
+          "text": "We take seriously the biblical call to actively prevent harm and abuse, and to ensure the safety and fair treatment of everyone."
+        },
+        {
+          "title": "Care for the vulnerable",
+          "text": "We give special care to vulnerable people — including children and young people, the elderly, people with disability, and people facing identity or mental health challenges."
+        },
+        {
+          "title": "Listen and involve",
+          "text": "Everyone, including children, should know their rights, be invited to share their needs, take part in decisions that affect them, and have their concerns taken seriously."
+        },
+        {
+          "title": "Partner with families",
+          "text": "Families and communities are kept informed and involved in promoting the safety and wellbeing of children and vulnerable people."
+        },
+        {
+          "title": "Respect every culture",
+          "text": "People are free to express their cultural backgrounds. Racism will not be tolerated."
+        },
+        {
+          "title": "Speak up",
+          "text": "We work to build a culture where people feel safe and encouraged to raise concerns about their own safety or the safety of others."
+        }
+      ],
+      "note": "**Raise a concern or request our full Child Safe Policy:** email [info@allawahchurch.com](mailto:info@allawahchurch.com?subject=Child%20Safe%20Policy). If a child is in immediate danger, call **000**."
+    },
+    {
+      "_block": "socials_band",
+      "show": true
+    }
+  ]
+}

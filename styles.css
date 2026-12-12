@@ -326,7 +326,7 @@ html{scroll-padding-top:96px}
 /* ---------- phones & small tablets ---------- */
 @media (max-width:899px){
   /* phone: name at the top over a soft blurred fade, band in the middle, buttons below their feet */
-  .h2o{min-height:100vh;min-height:100svh;align-items:flex-start;background:linear-gradient(180deg,#141414 0,#141414 calc(100% - 92px - 108vw),rgba(20,20,20,.55) calc(100% - 92px - 84vw),rgba(20,20,20,.15) calc(100% - 92px - 58vw),rgba(20,20,20,.15) calc(100% - 92px - 18vw),#141414 calc(100% - 92px)),url(images/hero-band-mobile.jpg) 50% calc(100% - 92px)/100% auto no-repeat,#141414}
+  .h2o{min-height:100vh;min-height:100svh;align-items:flex-start;background:linear-gradient(180deg,#141414 0,#141414 calc(100% - 92px - 108vw),rgba(20,20,20,.55) calc(100% - 92px - 84vw),rgba(20,20,20,.15) calc(100% - 92px - 58vw),rgba(20,20,20,.15) calc(100% - 92px - 18vw),#141414 calc(100% - 92px)),var(--bgm,var(--bg)) 50% calc(100% - 92px)/100% auto no-repeat,#141414}
   .h2o::before{content:"";position:absolute;left:0;right:0;top:calc(100% - 92px - 108vw);height:52vw;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent);mask-image:linear-gradient(180deg,#000 35%,transparent);pointer-events:none}
   .h2o-in{position:static}
   .h2o-in>*{position:relative;z-index:1}
@@ -350,7 +350,7 @@ html{scroll-padding-top:96px}
   .mission .q{font-size:1.2em}
 }
 @media (prefers-reduced-motion:reduce){.roof,.roof.tap,.roof.bounce,.chev{animation:none;transition:none}}
-.family{position:relative;aspect-ratio:16/9;max-height:90vh;width:100%;background:url(images/church-family.jpg) 50% 62%/cover no-repeat,#111}
+.family{position:relative;aspect-ratio:16/9;max-height:90vh;width:100%;background:var(--bg) var(--pos,50% 62%)/cover no-repeat,#111}
 .family::after{content:"";position:absolute;inset:0;background:rgba(20,20,20,.22)}
 @media (max-width:899px){.family{aspect-ratio:4/3}}
 /* Allawah Nights photo: keep the projected "ALLAWAH NIGHTS" sign in frame */
@@ -454,3 +454,29 @@ html:has(.subnav){scroll-padding-top:150px}
 }
 .soc-band{color:#fff}
 .ph-t.caps{text-transform:uppercase}
+
+/* =====================================================================
+   UPCOMING EVENTS (filled from the editor's Events list)
+   ===================================================================== */
+.evs{padding:clamp(64px,8vw,110px) clamp(20px,5.6vw,72px)}
+.evs[hidden]{display:none}
+.evs-in{max-width:1240px;margin:0 auto}
+.evs .big{margin:0 0 clamp(28px,3.4vw,44px)}
+.ev-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.ev{display:flex;flex-direction:column;border:1.5px solid rgba(255,255,255,.22);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.03)}
+.ev-img{aspect-ratio:16/9;background:#222 center/cover no-repeat}
+.ev-body{display:flex;gap:18px;padding:20px 20px 22px}
+.ev-date{flex:none;width:62px;height:66px;border-radius:10px;background:var(--y);color:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ev-d{font-weight:700;font-size:28px}.ev-m{font-weight:700;font-size:14px;text-transform:uppercase;margin-top:4px}
+.ev-main{min-width:0}
+.ev-t{margin:0;font-weight:700;font-size:clamp(20px,1.9vw,24px);line-height:1.2}
+.ev-when{margin:6px 0 0;font-weight:700;font-size:15px;color:var(--y)}
+.ev-where{margin:4px 0 0;font-size:15px;color:#BDBDBD}
+.ev-p{margin:10px 0 0;font-size:16px;line-height:1.5;color:#E0E0E0;font-weight:300}
+.ev-btn{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:.4em 1.4em;border:2px solid #fff;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.ev-btn:hover{background:#fff;color:#141414}
+.ip .evs{background:var(--lt);color:#111}
+.ip .ev{border-color:#CFCBC0;background:#fff}
+.ip .ev-when{color:#3B3E40}.ip .ev-where{color:#555}.ip .ev-p{color:#333}
+.ip .ev-btn{border-color:#3B3E40;color:#3B3E40}.ip .ev-btn:hover{background:#3B3E40;color:#fff}
+.ip .evs .big{color:#3B3E40}

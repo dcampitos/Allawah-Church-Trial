@@ -1,0 +1,80 @@
+{
+  "show": true,
+  "hide_after": "",
+  "title": "Christmas at Allawah Church | Sunday 20 December, 5pm",
+  "description": "An Allawah Church Christmas — carols, a Bible talk, kids activities and a sausage sizzle. Sunday 20 December, 5pm at St George Christian School, Allawah. Everyone welcome.",
+  "share_image": "images/christmas-share.jpg",
+  "theme": "event",
+  "submenu": false,
+  "blocks": [
+    {
+      "_block": "event_page",
+      "show": true,
+      "image": "images/christmas-logo.jpg",
+      "image_alt": "An Allawah Church Christmas",
+      "stars": true,
+      "invite_text": "You're invited",
+      "countdown_to": "2026-12-20T17:00",
+      "on_the_day_text": "Tonight · 5pm",
+      "headline": "Sunday 20 Dec · 5pm",
+      "intro": "Celebrate the birth of Jesus with the Allawah church family. A relaxed, family-friendly evening — everyone is welcome, and it's free.",
+      "facts": [
+        {
+          "label": "When",
+          "value": "Sunday 20 December 2026, 5:00pm"
+        },
+        {
+          "label": "Where",
+          "value": "St George Christian School, 67 Woids Avenue, Allawah NSW 2218",
+          "link": "{directions}"
+        },
+        {
+          "label": "Cost",
+          "value": "Free — everyone welcome"
+        },
+        {
+          "label": "Kids",
+          "value": "Activities for children — bring the whole family"
+        }
+      ],
+      "directions_button": true,
+      "calendar_button": true,
+      "event_start": "2026-12-20T17:00",
+      "event_end": "2026-12-20T19:00",
+      "calendar_title": "An Allawah Church Christmas",
+      "calendar_description": "Christmas carols, Bible talk, kids activities and a sausage sizzle. Everyone welcome!",
+      "share_button": true,
+      "share_label": "Share invite",
+      "share_title": "An Allawah Church Christmas",
+      "share_text": "Christmas service — Sunday 20 December, 5pm at St George Christian School, 67 Woids Ave, Allawah. Everyone welcome!",
+      "share_image": "images/christmas-share.jpg",
+      "whats_on_heading": "What's on",
+      "whats_on": [
+        {
+          "icon": "music",
+          "text": "Christmas carols"
+        },
+        {
+          "icon": "book",
+          "text": "Bible talk"
+        },
+        {
+          "icon": "kids",
+          "text": "Kids activities"
+        },
+        {
+          "icon": "grill",
+          "text": "Sausage sizzle"
+        }
+      ],
+      "notes": [
+        {
+          "text": "**Bring a friend.** Christmas is a great time to invite family, friends and neighbours — tap Share invite to send them the details."
+        },
+        {
+          "text": "Questions? [Send us a message](connect.html?interest=Christmas) or email [info@allawahchurch.com](mailto:info@allawahchurch.com?subject=Christmas%20service)."
+        }
+      ]
+    }
+  ]
+}

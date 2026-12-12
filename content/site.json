@@ -1,0 +1,123 @@
+{
+  "church_name": "Allawah Community Church",
+  "short_name": "Allawah Church",
+  "logo": "images/logo-white.png",
+  "share_image": "images/og-image.jpg",
+  "venue": "St George Christian School",
+  "address": "67 Woids Avenue, Allawah NSW 2218",
+  "maps_link": "https://www.google.com/maps/dir/?api=1&destination=Allawah+Community+Church%2C+67+Woids+Ave%2C+Allawah+NSW+2218",
+  "email": "info@allawahchurch.com",
+  "watch_link": "https://www.youtube.com/@AllawahChurchOnline/streams",
+  "socials": [
+    {
+      "platform": "instagram",
+      "label": "Instagram",
+      "link": "https://instagram.com/allawahchurch",
+      "show": true
+    },
+    {
+      "platform": "facebook",
+      "label": "Facebook",
+      "link": "https://facebook.com/allawahchurch",
+      "show": true
+    },
+    {
+      "platform": "youtube",
+      "label": "YouTube",
+      "link": "https://www.youtube.com/@AllawahChurchOnline/streams",
+      "show": true
+    },
+    {
+      "platform": "spotify",
+      "label": "Spotify",
+      "link": "https://open.spotify.com/show/4FTV8Dh5Ppu6lS1DZ7zf1P",
+      "show": true
+    }
+  ],
+  "menu": [
+    {
+      "label": "Home",
+      "link": "index.html",
+      "show": true
+    },
+    {
+      "label": "About Us",
+      "link": "about.html",
+      "show": true
+    },
+    {
+      "label": "Our Gatherings",
+      "link": "services.html",
+      "show": true
+    },
+    {
+      "label": "Watch Online",
+      "link": "{watch}",
+      "show": true
+    },
+    {
+      "label": "Connect with us",
+      "link": "connect.html",
+      "show": true
+    }
+  ],
+  "footer_location_label": "Located at",
+  "footer_links": [
+    {
+      "label": "About us",
+      "link": "about.html",
+      "show": true
+    },
+    {
+      "label": "Our Gatherings",
+      "link": "services.html",
+      "show": true
+    },
+    {
+      "label": "Watch Online",
+      "link": "{watch}",
+      "show": true
+    },
+    {
+      "label": "Connect with us",
+      "link": "connect.html",
+      "show": true
+    }
+  ],
+  "footer_links_2": [
+    {
+      "label": "Instagram",
+      "link": "https://instagram.com/allawahchurch",
+      "icon": "instagram",
+      "show": true
+    },
+    {
+      "label": "Facebook",
+      "link": "https://facebook.com/allawahchurch",
+      "icon": "facebook",
+      "show": true
+    },
+    {
+      "label": "YouTube",
+      "link": "https://www.youtube.com/@AllawahChurchOnline/streams",
+      "icon": "youtube",
+      "show": true
+    },
+    {
+      "label": "Spotify",
+      "link": "https://open.spotify.com/show/4FTV8Dh5Ppu6lS1DZ7zf1P",
+      "icon": "spotify",
+      "show": true
+    },
+    {
+      "label": "Safe ministry",
+      "link": "about.html#safe-ministry",
+      "icon": "",
+      "show": true
+    }
+  ],
+  "copyright": "© 2026 Allawah Community Church",
+  "school_terms": [],
+  "utc_offset_hours": 11,
+  "hide_from_search": true
+}

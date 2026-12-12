@@ -1,0 +1,59 @@
+{
+  "show": false,
+  "page_address": "example-sections",
+  "menu_label": "Example sections",
+  "in_menu": false,
+  "in_footer": false,
+  "title": "Example sections page | Allawah Community Church",
+  "description": "Example sections page.",
+  "share_image": "",
+  "blocks": [
+    {
+      "_block": "photo_hero",
+      "show": true,
+      "title": "_Serve_ with us",
+      "subtitle": "",
+      "capitals": true,
+      "image": "images/gatherings-hero.jpg",
+      "image_position": "center 45%"
+    },
+    {
+      "_block": "text",
+      "show": true,
+      "style": "intro",
+      "intro": "Example intro paragraph."
+    },
+    {
+      "_block": "tiles",
+      "show": true,
+      "items": [
+        {
+          "anchor": "one",
+          "menu_label": "First",
+          "heading": "*First*\nSection",
+          "when": "Example time",
+          "text": "Example paragraph.",
+          "image": "images/gatherings-sunday.jpg",
+          "image_position": "50% 40%",
+          "buttons": [],
+          "show": true
+        },
+        {
+          "anchor": "two",
+          "menu_label": "Second",
+          "heading": "*Second*\nSection",
+          "when": "",
+          "text": "Example paragraph.",
+          "image": "images/gatherings-kids.jpg",
+          "image_position": "50% 60%",
+          "buttons": [],
+          "show": true
+        }
+      ]
+    },
+    {
+      "_block": "socials_band",
+      "show": true
+    }
+  ]
+}

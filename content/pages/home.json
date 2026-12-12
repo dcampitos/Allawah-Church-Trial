@@ -1,0 +1,128 @@
+{
+  "title": "Allawah Church | Make this place your home",
+  "description": "A multicultural church in Sydney's St George area. Sundays 10:30am at St George Christian School, 67 Woids Ave, Allawah. Everyone welcome.",
+  "theme": "home",
+  "submenu": false,
+  "blocks": [
+    {
+      "_block": "hero_home",
+      "show": true,
+      "word_yellow": "allawah",
+      "word_white": "church",
+      "tagline": "make this place your home",
+      "image": "images/hero-band.jpg",
+      "image_phone": "images/hero-band-mobile.jpg",
+      "buttons": [
+        {
+          "label": "Connect with us",
+          "link": "connect.html"
+        },
+        {
+          "label": "Get directions",
+          "link": "{directions}"
+        }
+      ]
+    },
+    {
+      "_block": "split",
+      "show": true,
+      "anchor": "sunday",
+      "tag": "Weekly",
+      "tag_red": false,
+      "heading": "*Sunday* ^\nGatherings",
+      "text": "We meet Sundays at 10:30am\nCome early, grab a coffee and get to know us",
+      "buttons": [
+        {
+          "label": "Plan your visit",
+          "link": "services.html#sunday"
+        }
+      ],
+      "image": "images/sunday-chat.jpg",
+      "image_position": "60% 40%",
+      "image_alt": "People chatting before a Sunday gathering",
+      "photo_side": "right",
+      "style": "standard"
+    },
+    {
+      "_block": "event_feature",
+      "show": true,
+      "anchor": "christmas",
+      "tag": "Upcoming events",
+      "heading": "Join us\nthis ~Christmas~",
+      "text": "Celebrate the birth of Jesus this\nChristmas at Allawah Church",
+      "buttons": [
+        {
+          "label": "Christmas Details",
+          "link": "christmas.html"
+        }
+      ],
+      "share_button": true,
+      "share_link": "christmas.html",
+      "share_title": "An Allawah Church Christmas",
+      "share_text": "Christmas service — Sunday 20 December, 5pm at St George Christian School, 67 Woids Ave, Allawah. Everyone welcome!",
+      "share_image": "images/christmas-share.jpg",
+      "card_link": "christmas.html",
+      "image": "images/christmas-logo.jpg",
+      "image_alt": "An Allawah Church Christmas",
+      "stars": true,
+      "date_text": "Sunday 20 December | 5pm",
+      "invite_text": "You're invited",
+      "countdown_to": "2026-12-20T17:00",
+      "on_the_day_text": "Tonight · 5pm",
+      "hide_after": "2026-12-21"
+    },
+    {
+      "_block": "events",
+      "show": true,
+      "anchor": "whats-on",
+      "heading": "What's *on*",
+      "how_many": 3,
+      "home_events_only": true
+    },
+    {
+      "_block": "photo_band",
+      "show": true,
+      "anchor": "belong",
+      "heading": "A place to *belong*",
+      "text": "Different backgrounds. One community. United in Jesus.\n\nA multicultural church in Sydney's St George area.\nWe gather to worship Jesus, grow in faith and share life together.",
+      "arrows": true,
+      "buttons": [
+        {
+          "label": "Discover Allawah Church",
+          "link": "services.html"
+        }
+      ],
+      "image": "images/belong-bw.jpg"
+    },
+    {
+      "_block": "split",
+      "show": true,
+      "anchor": "about",
+      "style": "statement",
+      "heading": "*Jesus* at the centre",
+      "text": "We're a community seeking to follow Jesus, grow in our understanding of the Bible and live out our faith in everyday life. Discover what we believe and meet our pastoral team.",
+      "buttons": [
+        {
+          "label": "Our Beliefs",
+          "link": "about.html#beliefs"
+        }
+      ],
+      "image": "images/bible-study.jpg",
+      "image_alt": "Bible study at Allawah Church",
+      "photo_side": "right"
+    },
+    {
+      "_block": "quote",
+      "show": true,
+      "text": "To know **Christ** and\nmake **Christ** known"
+    },
+    {
+      "_block": "photo_full",
+      "show": true,
+      "image": "images/church-family.jpg",
+      "image_position": "50% 62%",
+      "image_alt": "The Allawah Church family together outside the church",
+      "show_socials": true
+    }
+  ]
+}

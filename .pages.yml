@@ -1,0 +1,1653 @@
+# Pages CMS settings: https://pagescms.org/docs/configuration/
+# Defines the editing forms church staff see. Edit with care.
+media:
+- name: images
+  label: Photos
+  input: images
+  output: /images
+  categories:
+  - image
+  rename: safe
+  maxsize: 4MB
+components:
+  buttons:
+    type: object
+    label: Buttons
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{label}'
+    fields:
+    - name: label
+      label: Button text
+      type: string
+    - name: link
+      label: Link
+      type: string
+      description: 'A page such as `about.html` or `services.html#sunday`, a full web address, or a shortcut: `{directions}` (Google Maps), `{watch}` (YouTube) or `{email}`. Links to a switched-off page
+        are hidden automatically.'
+    - name: icon
+      label: Icon
+      type: select
+      options:
+        values:
+        - value: ''
+          label: None
+        - value: play
+          label: Play
+        - value: pin
+          label: Map pin
+        - value: calendar
+          label: Calendar
+      default: ''
+  block_hero_home:
+    type: object
+    label: Home top photo
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: word_yellow
+      label: Name (yellow part)
+      type: string
+      default: allawah
+    - name: word_white
+      label: Name (white part)
+      type: string
+      default: church
+    - name: tagline
+      label: Tagline
+      type: string
+    - name: image
+      label: Photo on computers
+      type: image
+      description: 'Best shape: landscape, at least 1600px wide. JPG under 1MB.'
+    - name: image_phone
+      label: Photo on phones
+      type: image
+      description: 'Optional. Best shape: square or slightly tall, at least 1000px wide. Leave empty to use the computer photo.'
+    - component: buttons
+      name: buttons
+      label: Buttons
+  block_split:
+    type: object
+    label: Photo and text
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: anchor
+      label: Link name
+      type: string
+      description: Short name used in links to this spot, e.g. `sunday` makes `page.html#sunday`. Lowercase, no spaces.
+    - name: style
+      label: Style
+      type: select
+      options:
+        values:
+        - value: standard
+          label: Standard
+        - value: statement
+          label: Statement (larger text)
+      default: standard
+    - name: tag
+      label: Small label above the heading
+      type: string
+      description: e.g. Weekly. Leave empty for none.
+    - name: tag_red
+      label: Red label
+      type: boolean
+      default: false
+    - name: heading
+      label: Heading
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: text
+      label: Text
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+        start a new paragraph.'
+    - component: buttons
+      name: buttons
+      label: Buttons
+    - name: image
+      label: Photo
+      type: image
+      description: 'Best shape: landscape or square, at least 1200px wide.'
+    - name: image_position
+      label: Photo focus point
+      type: string
+      description: Which part of the photo stays in view when it is cropped, e.g. `50% 40%` (across, down) or `center top`. Leave empty for the centre.
+    - name: image_alt
+      label: Photo description
+      type: string
+      description: Describes the photo for people using screen readers, e.g. "People chatting before a Sunday gathering".
+    - name: photo_side
+      label: Photo side on computers
+      type: select
+      options:
+        values:
+        - value: right
+          label: Right
+        - value: left
+          label: Left
+      default: right
+  block_event_feature:
+    type: object
+    label: Event highlight (like Christmas)
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: anchor
+      label: Link name
+      type: string
+      description: Short name used in links to this spot, e.g. `sunday` makes `page.html#sunday`. Lowercase, no spaces.
+    - name: tag
+      label: Red label
+      type: string
+      default: Upcoming events
+    - name: heading
+      label: Heading
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: text
+      label: Text
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+        start a new paragraph.'
+    - component: buttons
+      name: buttons
+      label: Buttons
+    - name: share_button
+      label: Show a Share button
+      type: boolean
+      description: Lets visitors send this event by link, picture or copied link.
+      default: false
+    - name: share_link
+      label: Page to share
+      type: string
+      description: The page the Share button sends, e.g. `christmas.html`. Leave empty for this page.
+    - name: share_title
+      label: Share title
+      type: string
+    - name: share_text
+      label: Share message
+      type: text
+      description: The short invitation sent with the link.
+    - name: share_image
+      label: Share picture
+      type: image
+      description: 'Picture sent with "Send as an image". Best shape: 1400 × 800px.'
+    - name: card_link
+      label: Card links to
+      type: string
+      description: 'A page such as `about.html` or `services.html#sunday`, a full web address, or a shortcut: `{directions}` (Google Maps), `{watch}` (YouTube) or `{email}`. Links to a switched-off page
+        are hidden automatically. If this page is switched off, the whole highlight hides.'
+    - name: image
+      label: Event logo or picture
+      type: image
+      description: 'Shown on a white card. Best shape: landscape, about 1300 × 700px.'
+    - name: image_alt
+      label: Photo description
+      type: string
+      description: Describes the photo for people using screen readers, e.g. "People chatting before a Sunday gathering".
+    - name: stars
+      label: Twinkling stars
+      type: boolean
+      default: false
+    - name: date_text
+      label: Date line
+      type: string
+      description: e.g. Sunday 20 December | 5pm
+    - name: invite_text
+      label: Invite line
+      type: string
+      description: e.g. You're invited
+    - name: countdown_to
+      label: Countdown to
+      type: date
+      options:
+        format: yyyy-MM-dd'T'HH:mm
+        time: true
+      description: Shows "14 days to go". Leave empty for no countdown.
+    - name: on_the_day_text
+      label: Text on the day
+      type: string
+      description: e.g. Tonight · 5pm
+    - name: hide_after
+      label: Hide from
+      type: date
+      options:
+        format: yyyy-MM-dd
+      description: This section disappears from this date. Leave empty to keep it.
+  block_events:
+    type: object
+    label: Upcoming events
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: anchor
+      label: Link name
+      type: string
+      description: Short name used in links to this spot, e.g. `sunday` makes `page.html#sunday`. Lowercase, no spaces.
+    - name: menu_label
+      label: Sub-menu label
+      type: string
+      description: Label in this page's sub-menu bar. Leave empty to leave it out of the sub-menu.
+    - name: heading
+      label: Heading
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: how_many
+      label: How many to show
+      type: number
+      default: 3
+    - name: home_events_only
+      label: Only events marked "Show on home page"
+      type: boolean
+      default: true
+  block_photo_band:
+    type: object
+    label: Text over photo
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: anchor
+      label: Link name
+      type: string
+      description: Short name used in links to this spot, e.g. `sunday` makes `page.html#sunday`. Lowercase, no spaces.
+    - name: heading
+      label: Heading
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: text
+      label: Text
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+        start a new paragraph.'
+    - name: arrows
+      label: Show yellow arrows
+      type: boolean
+      default: true
+    - component: buttons
+      name: buttons
+      label: Buttons
+    - name: image
+      label: Photo
+      type: image
+      description: 'Shown in black and white. Best shape: landscape, at least 1600px wide. JPG under 1MB.'
+  block_quote:
+    type: object
+    label: Quote band
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: text
+      label: Quote
+      type: text
+      description: Use `**word**` for the grey words and a new line to break the line.
+  block_photo_full:
+    type: object
+    label: Full-width photo
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: image
+      label: Photo
+      type: image
+      description: 'Best shape: landscape, at least 1600px wide. JPG under 1MB.'
+    - name: image_position
+      label: Photo focus point
+      type: string
+      description: Which part of the photo stays in view when it is cropped, e.g. `50% 40%` (across, down) or `center top`. Leave empty for the centre.
+    - name: image_alt
+      label: Photo description
+      type: string
+      description: Describes the photo for people using screen readers, e.g. "People chatting before a Sunday gathering".
+    - name: show_socials
+      label: Show social buttons underneath
+      type: boolean
+      default: true
+  block_photo_hero:
+    type: object
+    label: Page top photo
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: title
+      label: Title
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: subtitle
+      label: Subtitle
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: capitals
+      label: Title in capitals
+      type: boolean
+      default: false
+    - name: image
+      label: Photo
+      type: image
+      description: 'Best shape: landscape, at least 1600px wide. JPG under 1MB.'
+    - name: image_position
+      label: Photo focus point
+      type: string
+      description: Which part of the photo stays in view when it is cropped, e.g. `50% 40%` (across, down) or `center top`. Leave empty for the centre.
+  block_text:
+    type: object
+    label: Text section
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: anchor
+      label: Link name
+      type: string
+      description: Short name used in links to this spot, e.g. `sunday` makes `page.html#sunday`. Lowercase, no spaces.
+    - name: menu_label
+      label: Sub-menu label
+      type: string
+      description: Label in this page's sub-menu bar. Leave empty to leave it out of the sub-menu.
+    - name: style
+      label: Style
+      type: select
+      options:
+        values:
+        - value: normal
+          label: Normal
+        - value: intro
+          label: Introduction
+        - value: shaded
+          label: Shaded background
+      default: normal
+    - name: intro
+      label: Opening text
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+        start a new paragraph.'
+    - name: items
+      label: Headed paragraphs
+      type: object
+      fields:
+      - name: heading
+        label: Heading
+        type: text
+        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      - name: time
+        label: Time line
+        type: string
+        description: Optional, e.g. 10:30am
+      - name: text
+        label: Text
+        type: text
+        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+          start a new paragraph.'
+      - name: anchor
+        label: Link name
+        type: string
+        description: Optional. Short name used in links to this spot, e.g. `sunday` makes `page.html#sunday`. Lowercase, no spaces.
+      - name: menu_label
+        label: Sub-menu label
+        type: string
+        description: Optional. Used when "Add headings to the sub-menu" is on.
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{heading}'
+    - name: submenu_from_headings
+      label: Add headings to the sub-menu
+      type: boolean
+      default: false
+    - name: outro
+      label: Closing text
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+        start a new paragraph.'
+    - component: buttons
+      name: buttons
+      label: Buttons
+  block_tiles:
+    type: object
+    label: Photo and text blocks
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: items
+      label: Blocks
+      type: object
+      fields:
+      - name: show
+        label: Show on website
+        type: boolean
+        description: Switch off to hide this block without deleting it.
+        default: true
+      - name: heading
+        label: Heading
+        type: text
+        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      - name: when
+        label: Day and time
+        type: string
+      - name: text
+        label: Text
+        type: text
+        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+          start a new paragraph.'
+      - component: buttons
+        name: buttons
+        label: Buttons
+      - name: image
+        label: Photo
+        type: image
+        description: 'Best shape: landscape or square, at least 1200px wide.'
+      - name: image_position
+        label: Photo focus point
+        type: string
+        description: Which part of the photo stays in view when it is cropped, e.g. `50% 40%` (across, down) or `center top`. Leave empty for the centre.
+      - name: image_alt
+        label: Photo description
+        type: string
+        description: Describes the photo for people using screen readers, e.g. "People chatting before a Sunday gathering".
+      - name: anchor
+        label: Link name
+        type: string
+        description: Short name used in links to this spot, e.g. `sunday` makes `page.html#sunday`. Lowercase, no spaces.
+      - name: menu_label
+        label: Sub-menu label
+        type: string
+        description: Label in this page's sub-menu bar. Leave empty to leave it out of the sub-menu.
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{heading}'
+  block_watch:
+    type: object
+    label: Watch online band
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: anchor
+      label: Link name
+      type: string
+      description: Short name used in links to this spot, e.g. `sunday` makes `page.html#sunday`. Lowercase, no spaces.
+    - name: menu_label
+      label: Sub-menu label
+      type: string
+      description: Label in this page's sub-menu bar. Leave empty to leave it out of the sub-menu.
+    - name: heading
+      label: Heading
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: text
+      label: Text
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - component: buttons
+      name: buttons
+      label: Buttons (the first one is white)
+  block_socials_band:
+    type: object
+    label: Social buttons
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+  block_people:
+    type: object
+    label: People / team
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: anchor
+      label: Link name
+      type: string
+      description: Short name used in links to this spot, e.g. `sunday` makes `page.html#sunday`. Lowercase, no spaces.
+    - name: menu_label
+      label: Sub-menu label
+      type: string
+      description: Label in this page's sub-menu bar. Leave empty to leave it out of the sub-menu.
+    - name: heading
+      label: Heading
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: intro
+      label: Intro
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+        start a new paragraph.'
+    - name: people
+      label: People
+      type: object
+      fields:
+      - name: show
+        label: Show on website
+        type: boolean
+        description: Switch off to hide this person without deleting it.
+        default: true
+      - name: name
+        label: Name
+        type: string
+      - name: role
+        label: Title
+        type: string
+      - name: photo
+        label: Photo
+        type: image
+        description: 'Best shape: portrait (4:5), at least 800px wide.'
+      - name: bio
+        label: Short bio
+        type: text
+        description: Optional.
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name}'
+  block_points:
+    type: object
+    label: Points grid
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: anchor
+      label: Link name
+      type: string
+      description: Short name used in links to this spot, e.g. `sunday` makes `page.html#sunday`. Lowercase, no spaces.
+    - name: menu_label
+      label: Sub-menu label
+      type: string
+      description: Label in this page's sub-menu bar. Leave empty to leave it out of the sub-menu.
+    - name: heading
+      label: Heading
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: intro
+      label: Intro
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+        start a new paragraph.'
+    - name: points
+      label: Points
+      type: object
+      fields:
+      - name: title
+        label: Title
+        type: string
+      - name: text
+        label: Text
+        type: text
+        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{title}'
+    - name: note
+      label: Boxed note at the end
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+  block_event_page:
+    type: object
+    label: Event details
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: image
+      label: Event logo or picture
+      type: image
+      description: 'Shown at the top on white. Best shape: landscape, about 1300 × 700px.'
+    - name: image_alt
+      label: Photo description
+      type: string
+      description: Describes the photo for people using screen readers, e.g. "People chatting before a Sunday gathering".
+    - name: stars
+      label: Twinkling stars
+      type: boolean
+      default: false
+    - name: invite_text
+      label: Invite line
+      type: string
+    - name: countdown_to
+      label: Countdown to
+      type: date
+      options:
+        format: yyyy-MM-dd'T'HH:mm
+        time: true
+      description: Leave empty for no countdown.
+    - name: on_the_day_text
+      label: Text on the day
+      type: string
+    - name: headline
+      label: Big headline
+      type: string
+      description: e.g. Sunday 20 Dec · 5pm
+    - name: intro
+      label: Intro
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: facts
+      label: Details list
+      type: object
+      fields:
+      - name: label
+        label: Label
+        type: string
+        description: e.g. When
+      - name: value
+        label: Detail
+        type: string
+      - name: link
+        label: Link (optional)
+        type: string
+        description: 'A page such as `about.html` or `services.html#sunday`, a full web address, or a shortcut: `{directions}` (Google Maps), `{watch}` (YouTube) or `{email}`. Links to a switched-off page
+          are hidden automatically.'
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{label}: {value}'
+    - name: directions_button
+      label: Get directions button
+      type: boolean
+      default: true
+    - name: calendar_button
+      label: Add to calendar button
+      type: boolean
+      default: false
+    - name: event_start
+      label: Starts (for Add to calendar)
+      type: date
+      options:
+        format: yyyy-MM-dd'T'HH:mm
+        time: true
+    - name: event_end
+      label: Ends (for Add to calendar)
+      type: date
+      options:
+        format: yyyy-MM-dd'T'HH:mm
+        time: true
+    - name: calendar_title
+      label: Calendar event name
+      type: string
+    - name: calendar_description
+      label: Calendar event description
+      type: text
+    - name: share_button
+      label: Show a Share button
+      type: boolean
+      description: Lets visitors send this event by link, picture or copied link.
+      default: false
+    - name: share_link
+      label: Page to share
+      type: string
+      description: The page the Share button sends, e.g. `christmas.html`. Leave empty for this page.
+    - name: share_title
+      label: Share title
+      type: string
+    - name: share_text
+      label: Share message
+      type: text
+      description: The short invitation sent with the link.
+    - name: share_image
+      label: Share picture
+      type: image
+      description: 'Picture sent with "Send as an image". Best shape: 1400 × 800px.'
+    - name: share_label
+      label: Share button text
+      type: string
+      default: Share invite
+    - name: whats_on_heading
+      label: What's on heading
+      type: string
+      default: What's on
+    - name: whats_on
+      label: What's on
+      type: object
+      fields:
+      - name: icon
+        label: Icon
+        type: select
+        options:
+          values:
+          - music
+          - book
+          - kids
+          - grill
+          - heart
+          - coffee
+          - people
+          - star
+        default: star
+      - name: text
+        label: Text
+        type: string
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{text}'
+    - name: notes
+      label: Boxed notes
+      type: object
+      fields:
+      - name: text
+        label: Note
+        type: text
+        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      list: true
+  block_connect_form:
+    type: object
+    label: Contact form
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this section without deleting it.
+      default: true
+    - name: kicker
+      label: Small label
+      type: string
+    - name: heading
+      label: Heading
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: text
+      label: Intro
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: facts
+      label: Contact details
+      type: object
+      fields:
+      - name: label
+        label: Label
+        type: string
+      - name: value
+        label: Detail
+        type: string
+        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      - name: link
+        label: Link (optional)
+        type: string
+        description: 'A page such as `about.html` or `services.html#sunday`, a full web address, or a shortcut: `{directions}` (Google Maps), `{watch}` (YouTube) or `{email}`. Links to a switched-off page
+          are hidden automatically.'
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{label}'
+    - name: interests_label
+      label: Interest buttons heading
+      type: string
+    - name: interests
+      label: Interest buttons
+      type: string
+      list: true
+    - name: privacy_text
+      label: Privacy line
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: thanks_text
+      label: Thank-you message
+      type: text
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+    - name: follow_heading
+      label: Heading above social buttons
+      type: string
+content:
+- name: site
+  label: Site settings
+  type: file
+  path: content/site.json
+  fields:
+  - name: church_name
+    label: Church name
+    type: string
+  - name: short_name
+    label: Short name
+    type: string
+    description: Used for the logo description.
+  - name: logo
+    label: Logo
+    type: image
+    description: White logo on a transparent background (PNG).
+  - name: share_image
+    label: Default picture when shared
+    type: image
+    description: 'Best shape: 1200 × 630px.'
+  - name: venue
+    label: Venue
+    type: string
+  - name: address
+    label: Address
+    type: string
+  - name: maps_link
+    label: Google Maps directions link
+    type: string
+    description: Used by every Get directions button and `{directions}`.
+  - name: email
+    label: Main email
+    type: string
+  - name: watch_link
+    label: Watch online link
+    type: string
+    description: Used by `{watch}`.
+  - name: socials
+    label: Social media
+    type: object
+    fields:
+    - name: platform
+      label: Platform
+      type: select
+      options:
+        values:
+        - instagram
+        - facebook
+        - youtube
+        - spotify
+    - name: label
+      label: Name shown
+      type: string
+    - name: link
+      label: Link
+      type: string
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this link without deleting it.
+      default: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{label}'
+  - name: menu
+    label: Top menu
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: link
+      label: Link
+      type: string
+      description: 'A page such as `about.html` or `services.html#sunday`, a full web address, or a shortcut: `{directions}` (Google Maps), `{watch}` (YouTube) or `{email}`. Links to a switched-off page
+        are hidden automatically.'
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this link without deleting it.
+      default: true
+    description: Drag to reorder.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{label}'
+  - name: footer_location_label
+    label: Footer location label
+    type: string
+  - name: footer_links
+    label: Footer links (column 1)
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: link
+      label: Link
+      type: string
+      description: 'A page such as `about.html` or `services.html#sunday`, a full web address, or a shortcut: `{directions}` (Google Maps), `{watch}` (YouTube) or `{email}`. Links to a switched-off page
+        are hidden automatically.'
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this link without deleting it.
+      default: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{label}'
+  - name: footer_links_2
+    label: Footer links (column 2)
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: link
+      label: Link
+      type: string
+      description: 'A page such as `about.html` or `services.html#sunday`, a full web address, or a shortcut: `{directions}` (Google Maps), `{watch}` (YouTube) or `{email}`. Links to a switched-off page
+        are hidden automatically.'
+    - name: icon
+      label: Icon
+      type: select
+      options:
+        values:
+        - value: ''
+          label: None
+        - instagram
+        - facebook
+        - youtube
+        - spotify
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this link without deleting it.
+      default: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{label}'
+  - name: copyright
+    label: Copyright line
+    type: string
+  - name: school_terms
+    label: School terms
+    type: object
+    fields:
+    - name: name
+      label: Name
+      type: string
+      description: e.g. Term 1 2027
+    - name: start
+      label: First day
+      type: date
+      options:
+        format: yyyy-MM-dd
+    - name: end
+      label: Last day
+      type: date
+      options:
+        format: yyyy-MM-dd
+    description: Used by events marked "Term time only". Add each term's dates.
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name}'
+  - name: utc_offset_hours
+    label: Time zone offset
+    type: number
+    description: 'Hours ahead of UTC for Add to calendar: 11 in summer (daylight saving), 10 in winter.'
+  - name: hide_from_search
+    label: Hide the site from Google
+    type: boolean
+    description: Keep on while testing. Switch off when the site goes live.
+- name: pages
+  label: Pages
+  type: group
+  items:
+  - name: home
+    label: Home
+    type: file
+    path: content/pages/home.json
+    fields:
+    - name: title
+      label: Browser tab title
+      type: string
+      description: Also used by Google and when the page is shared.
+    - name: description
+      label: Short description
+      type: text
+      description: One or two sentences for Google and link previews.
+    - name: share_image
+      label: Picture when shared
+      type: image
+      description: 'Shown when the link is shared in Messenger or WhatsApp. Best shape: 1200 × 630px. Leave empty for the default.'
+    - name: submenu
+      label: Show a sub-menu bar under the top photo
+      type: boolean
+      description: Lists the sections that have a sub-menu label.
+      default: false
+    - name: theme
+      type: string
+      hidden: true
+      default: home
+    - name: blocks
+      label: Sections
+      type: block
+      list:
+        collapsible:
+          collapsed: true
+      description: Drag to reorder. Use "Show on website" in a section to hide it, or delete it.
+      blocks:
+      - name: hero_home
+        component: block_hero_home
+      - name: split
+        component: block_split
+      - name: event_feature
+        component: block_event_feature
+      - name: events
+        component: block_events
+      - name: photo_band
+        component: block_photo_band
+      - name: quote
+        component: block_quote
+      - name: photo_full
+        component: block_photo_full
+      - name: socials_band
+        component: block_socials_band
+  - name: about
+    label: About Us
+    type: file
+    path: content/pages/about.json
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this page without deleting it.
+      default: true
+    - name: hide_after
+      label: Switch off from
+      type: date
+      options:
+        format: yyyy-MM-dd
+      description: Optional. The page switches itself off on this date (checked daily).
+    - name: title
+      label: Browser tab title
+      type: string
+      description: Also used by Google and when the page is shared.
+    - name: description
+      label: Short description
+      type: text
+      description: One or two sentences for Google and link previews.
+    - name: share_image
+      label: Picture when shared
+      type: image
+      description: 'Shown when the link is shared in Messenger or WhatsApp. Best shape: 1200 × 630px. Leave empty for the default.'
+    - name: submenu
+      label: Show a sub-menu bar under the top photo
+      type: boolean
+      description: Lists the sections that have a sub-menu label.
+      default: false
+    - name: theme
+      type: string
+      hidden: true
+      default: light
+    - name: blocks
+      label: Sections
+      type: block
+      list:
+        collapsible:
+          collapsed: true
+      description: Drag to reorder. Use "Show on website" in a section to hide it, or delete it.
+      blocks:
+      - name: photo_hero
+        component: block_photo_hero
+      - name: text
+        component: block_text
+      - name: tiles
+        component: block_tiles
+      - name: people
+        component: block_people
+      - name: points
+        component: block_points
+      - name: events
+        component: block_events
+      - name: watch
+        component: block_watch
+      - name: socials_band
+        component: block_socials_band
+  - name: gatherings
+    label: Our Gatherings
+    type: file
+    path: content/pages/gatherings.json
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this page without deleting it.
+      default: true
+    - name: hide_after
+      label: Switch off from
+      type: date
+      options:
+        format: yyyy-MM-dd
+      description: Optional. The page switches itself off on this date (checked daily).
+    - name: title
+      label: Browser tab title
+      type: string
+      description: Also used by Google and when the page is shared.
+    - name: description
+      label: Short description
+      type: text
+      description: One or two sentences for Google and link previews.
+    - name: share_image
+      label: Picture when shared
+      type: image
+      description: 'Shown when the link is shared in Messenger or WhatsApp. Best shape: 1200 × 630px. Leave empty for the default.'
+    - name: submenu
+      label: Show a sub-menu bar under the top photo
+      type: boolean
+      description: Lists the sections that have a sub-menu label.
+      default: false
+    - name: theme
+      type: string
+      hidden: true
+      default: light
+    - name: blocks
+      label: Sections
+      type: block
+      list:
+        collapsible:
+          collapsed: true
+      description: Drag to reorder. Use "Show on website" in a section to hide it, or delete it.
+      blocks:
+      - name: photo_hero
+        component: block_photo_hero
+      - name: text
+        component: block_text
+      - name: tiles
+        component: block_tiles
+      - name: people
+        component: block_people
+      - name: points
+        component: block_points
+      - name: events
+        component: block_events
+      - name: watch
+        component: block_watch
+      - name: socials_band
+        component: block_socials_band
+  - name: christmas
+    label: Christmas
+    type: file
+    path: content/pages/christmas.json
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this page without deleting it.
+      default: true
+    - name: hide_after
+      label: Switch off from
+      type: date
+      options:
+        format: yyyy-MM-dd
+      description: Optional. The page switches itself off on this date (checked daily).
+    - name: title
+      label: Browser tab title
+      type: string
+      description: Also used by Google and when the page is shared.
+    - name: description
+      label: Short description
+      type: text
+      description: One or two sentences for Google and link previews.
+    - name: share_image
+      label: Picture when shared
+      type: image
+      description: 'Shown when the link is shared in Messenger or WhatsApp. Best shape: 1200 × 630px. Leave empty for the default.'
+    - name: submenu
+      label: Show a sub-menu bar under the top photo
+      type: boolean
+      description: Lists the sections that have a sub-menu label.
+      default: false
+    - name: theme
+      type: string
+      hidden: true
+      default: event
+    - name: blocks
+      label: Sections
+      type: block
+      list:
+        collapsible:
+          collapsed: true
+      description: Drag to reorder. Use "Show on website" in a section to hide it, or delete it.
+      blocks:
+      - name: event_page
+        component: block_event_page
+  - name: connect
+    label: Connect with us
+    type: file
+    path: content/pages/connect.json
+    fields:
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this page without deleting it.
+      default: true
+    - name: hide_after
+      label: Switch off from
+      type: date
+      options:
+        format: yyyy-MM-dd
+      description: Optional. The page switches itself off on this date (checked daily).
+    - name: title
+      label: Browser tab title
+      type: string
+      description: Also used by Google and when the page is shared.
+    - name: description
+      label: Short description
+      type: text
+      description: One or two sentences for Google and link previews.
+    - name: share_image
+      label: Picture when shared
+      type: image
+      description: 'Shown when the link is shared in Messenger or WhatsApp. Best shape: 1200 × 630px. Leave empty for the default.'
+    - name: submenu
+      label: Show a sub-menu bar under the top photo
+      type: boolean
+      description: Lists the sections that have a sub-menu label.
+      default: false
+    - name: theme
+      type: string
+      hidden: true
+      default: dark
+    - name: blocks
+      label: Sections
+      type: block
+      list:
+        collapsible:
+          collapsed: true
+      description: Drag to reorder. Use "Show on website" in a section to hide it, or delete it.
+      blocks:
+      - name: connect_form
+        component: block_connect_form
+- name: events
+  label: Events
+  type: collection
+  path: content/events
+  format: json
+  filename: '{title}.json'
+  create:
+    label: Add event
+  view:
+    fields:
+    - title
+    - date
+    - repeat
+    - show
+    primary: title
+    sort:
+    - date
+    - title
+    search:
+    - title
+    default:
+      sort: date
+      order: asc
+  fields:
+  - name: title
+    label: Event name
+    type: string
+    required: true
+  - name: show
+    label: Show on website
+    type: boolean
+    description: Switch off to hide this event without deleting it.
+    default: true
+  - name: date
+    label: Date
+    type: date
+    options:
+      format: yyyy-MM-dd
+    description: For repeating events, the first date. The day of the week repeats from this date.
+  - name: start_time
+    label: Start time
+    type: string
+    description: e.g. 10:30am
+  - name: end_time
+    label: End time
+    type: string
+    description: Optional, e.g. 12:00pm
+  - name: location
+    label: Location
+    type: string
+    default: St George Christian School
+  - name: description
+    label: Short description
+    type: text
+  - name: image
+    label: Photo
+    type: image
+    description: 'Optional. Best shape: landscape (16:9).'
+  - name: repeat
+    label: Repeats
+    type: select
+    options:
+      values:
+      - value: none
+        label: Doesn't repeat
+      - value: weekly
+        label: Every week
+      - value: fortnightly
+        label: Every second week
+      - value: monthly
+        label: Monthly on a set week
+    default: none
+  - name: monthly_week
+    label: Which week of the month
+    type: select
+    options:
+      values:
+      - value: first
+        label: 1st
+      - value: second
+        label: 2nd
+      - value: third
+        label: 3rd
+      - value: fourth
+        label: 4th
+      - value: last
+        label: Last
+    description: For "Monthly on a set week". The day comes from the date above, e.g. 1st Sunday.
+    default: first
+  - name: ends_on
+    label: Stop repeating after
+    type: date
+    options:
+      format: yyyy-MM-dd
+    description: Optional.
+  - name: skip_dates
+    label: Skip these dates
+    type: date
+    list: true
+    options:
+      format: yyyy-MM-dd
+    description: Optional. Dates when it is not on.
+  - name: term_time
+    label: Term time only
+    type: boolean
+    description: Uses the school terms in Site settings.
+    default: false
+  - name: button_label
+    label: Button text
+    type: string
+    description: Optional, e.g. Find out more
+  - name: button_link
+    label: Button link
+    type: string
+    description: 'A page such as `about.html` or `services.html#sunday`, a full web address, or a shortcut: `{directions}` (Google Maps), `{watch}` (YouTube) or `{email}`. Links to a switched-off page are
+      hidden automatically.'
+  - name: show_on_home
+    label: Show on home page
+    type: boolean
+    default: false
+- name: new_pages
+  label: New pages
+  type: group
+  items:
+  - name: event_pages
+    label: Event pages
+    type: collection
+    path: content/event-pages
+    filename: '{page_address}.json'
+    format: json
+    create:
+      label: New event page
+    view:
+      fields:
+      - title
+      - show
+      primary: title
+    fields:
+    - name: page_address
+      label: Page address
+      type: string
+      description: The web address, e.g. `easter` makes `easter.html`. Lowercase letters, numbers and dashes.
+      required: true
+      pattern:
+        regex: ^[a-z0-9-]+$
+        message: Use lowercase letters, numbers and dashes only
+    - name: menu_label
+      label: Menu label
+      type: string
+      description: The name used if this page is added to the menu or footer.
+    - name: in_menu
+      label: Add to the top menu
+      type: boolean
+      default: false
+    - name: in_footer
+      label: Add to the footer
+      type: boolean
+      default: false
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this page without deleting it.
+      default: true
+    - name: hide_after
+      label: Switch off from
+      type: date
+      options:
+        format: yyyy-MM-dd
+      description: Optional. The page switches itself off on this date (checked daily).
+    - name: title
+      label: Browser tab title
+      type: string
+      description: Also used by Google and when the page is shared.
+    - name: description
+      label: Short description
+      type: text
+      description: One or two sentences for Google and link previews.
+    - name: share_image
+      label: Picture when shared
+      type: image
+      description: 'Shown when the link is shared in Messenger or WhatsApp. Best shape: 1200 × 630px. Leave empty for the default.'
+    - name: submenu
+      label: Show a sub-menu bar under the top photo
+      type: boolean
+      description: Lists the sections that have a sub-menu label.
+      default: false
+    - name: theme
+      type: string
+      hidden: true
+      default: event
+    - name: blocks
+      label: Sections
+      type: block
+      list:
+        collapsible:
+          collapsed: true
+      description: Drag to reorder. Use "Show on website" in a section to hide it, or delete it.
+      blocks:
+      - name: event_page
+        component: block_event_page
+  - name: story_pages
+    label: Story pages
+    type: collection
+    path: content/story-pages
+    filename: '{page_address}.json'
+    format: json
+    create:
+      label: New story page
+    view:
+      fields:
+      - title
+      - show
+      primary: title
+    fields:
+    - name: page_address
+      label: Page address
+      type: string
+      description: The web address, e.g. `easter` makes `easter.html`. Lowercase letters, numbers and dashes.
+      required: true
+      pattern:
+        regex: ^[a-z0-9-]+$
+        message: Use lowercase letters, numbers and dashes only
+    - name: menu_label
+      label: Menu label
+      type: string
+      description: The name used if this page is added to the menu or footer.
+    - name: in_menu
+      label: Add to the top menu
+      type: boolean
+      default: false
+    - name: in_footer
+      label: Add to the footer
+      type: boolean
+      default: false
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this page without deleting it.
+      default: true
+    - name: hide_after
+      label: Switch off from
+      type: date
+      options:
+        format: yyyy-MM-dd
+      description: Optional. The page switches itself off on this date (checked daily).
+    - name: title
+      label: Browser tab title
+      type: string
+      description: Also used by Google and when the page is shared.
+    - name: description
+      label: Short description
+      type: text
+      description: One or two sentences for Google and link previews.
+    - name: share_image
+      label: Picture when shared
+      type: image
+      description: 'Shown when the link is shared in Messenger or WhatsApp. Best shape: 1200 × 630px. Leave empty for the default.'
+    - name: submenu
+      label: Show a sub-menu bar under the top photo
+      type: boolean
+      description: Lists the sections that have a sub-menu label.
+      default: false
+    - name: theme
+      type: string
+      hidden: true
+      default: light
+    - name: blocks
+      label: Sections
+      type: block
+      list:
+        collapsible:
+          collapsed: true
+      description: Drag to reorder. Use "Show on website" in a section to hide it, or delete it.
+      blocks:
+      - name: photo_hero
+        component: block_photo_hero
+      - name: text
+        component: block_text
+      - name: people
+        component: block_people
+      - name: points
+        component: block_points
+      - name: events
+        component: block_events
+      - name: socials_band
+        component: block_socials_band
+  - name: section_pages
+    label: Sections pages
+    type: collection
+    path: content/section-pages
+    filename: '{page_address}.json'
+    format: json
+    create:
+      label: New sections page
+    view:
+      fields:
+      - title
+      - show
+      primary: title
+    fields:
+    - name: page_address
+      label: Page address
+      type: string
+      description: The web address, e.g. `easter` makes `easter.html`. Lowercase letters, numbers and dashes.
+      required: true
+      pattern:
+        regex: ^[a-z0-9-]+$
+        message: Use lowercase letters, numbers and dashes only
+    - name: menu_label
+      label: Menu label
+      type: string
+      description: The name used if this page is added to the menu or footer.
+    - name: in_menu
+      label: Add to the top menu
+      type: boolean
+      default: false
+    - name: in_footer
+      label: Add to the footer
+      type: boolean
+      default: false
+    - name: show
+      label: Show on website
+      type: boolean
+      description: Switch off to hide this page without deleting it.
+      default: true
+    - name: hide_after
+      label: Switch off from
+      type: date
+      options:
+        format: yyyy-MM-dd
+      description: Optional. The page switches itself off on this date (checked daily).
+    - name: title
+      label: Browser tab title
+      type: string
+      description: Also used by Google and when the page is shared.
+    - name: description
+      label: Short description
+      type: text
+      description: One or two sentences for Google and link previews.
+    - name: share_image
+      label: Picture when shared
+      type: image
+      description: 'Shown when the link is shared in Messenger or WhatsApp. Best shape: 1200 × 630px. Leave empty for the default.'
+    - name: submenu
+      label: Show a sub-menu bar under the top photo
+      type: boolean
+      description: Lists the sections that have a sub-menu label.
+      default: false
+    - name: theme
+      type: string
+      hidden: true
+      default: light
+    - name: blocks
+      label: Sections
+      type: block
+      list:
+        collapsible:
+          collapsed: true
+      description: Drag to reorder. Use "Show on website" in a section to hide it, or delete it.
+      blocks:
+      - name: photo_hero
+        component: block_photo_hero
+      - name: text
+        component: block_text
+      - name: tiles
+        component: block_tiles
+      - name: events
+        component: block_events
+      - name: watch
+        component: block_watch
+      - name: socials_band
+        component: block_socials_band

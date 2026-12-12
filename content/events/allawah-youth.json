@@ -1,0 +1,11 @@
+{
+  "title": "Allawah Youth",
+  "date": "2026-12-04",
+  "start_time": "6:00pm",
+  "end_time": "9:00pm",
+  "location": "St George Christian School",
+  "description": "For high school students.",
+  "repeat": "weekly",
+  "show_on_home": false,
+  "show": true
+}

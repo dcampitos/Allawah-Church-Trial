@@ -1,0 +1,11 @@
+{
+  "title": "Church Lunch",
+  "date": "2026-12-06",
+  "start_time": "After the service",
+  "location": "St George Christian School",
+  "description": "Stay after the service and share lunch together.",
+  "repeat": "monthly",
+  "monthly_week": "first",
+  "show_on_home": true,
+  "show": true
+}
