@@ -1,11 +1,10 @@
 {
   "title": "Allawah Church | Make this place your home",
   "description": "A multicultural church in Sydney's St George area. Sundays 10:30am at St George Christian School, 67 Woids Ave, Allawah. Everyone welcome.",
-  "theme": "home",
   "submenu": false,
+  "theme": "home",
   "blocks": [
     {
-      "_block": "hero_home",
       "show": true,
       "word_yellow": "allawah",
       "word_white": "church",
@@ -21,12 +20,13 @@
           "label": "Get directions",
           "link": "{directions}"
         }
-      ]
+      ],
+      "_block": "hero_home"
     },
     {
-      "_block": "split",
       "show": true,
       "anchor": "sunday",
+      "style": "standard",
       "tag": "Weekly",
       "tag_red": false,
       "heading": "*Sunday* ^\nGatherings",
@@ -41,10 +41,9 @@
       "image_position": "60% 40%",
       "image_alt": "People chatting before a Sunday gathering",
       "photo_side": "right",
-      "style": "standard"
+      "_block": "split"
     },
     {
-      "_block": "event_feature",
       "show": true,
       "anchor": "christmas",
       "tag": "Upcoming events",
@@ -69,18 +68,18 @@
       "invite_text": "You're invited",
       "countdown_to": "2026-12-20T17:00",
       "on_the_day_text": "Tonight · 5pm",
-      "hide_after": "2026-12-21"
+      "hide_after": "2026-12-21",
+      "_block": "event_feature"
     },
     {
-      "_block": "events",
       "show": true,
       "anchor": "whats-on",
       "heading": "What's *on*",
       "how_many": 3,
-      "home_events_only": true
+      "home_events_only": true,
+      "_block": "events"
     },
     {
-      "_block": "photo_band",
       "show": true,
       "anchor": "belong",
       "heading": "A place to *belong*",
@@ -92,13 +91,14 @@
           "link": "services.html"
         }
       ],
-      "image": "images/belong-bw.jpg"
+      "image": "images/belong-bw.jpg",
+      "_block": "photo_band"
     },
     {
-      "_block": "split",
       "show": true,
       "anchor": "about",
       "style": "statement",
+      "tag_red": false,
       "heading": "*Jesus* at the centre",
       "text": "We're a community seeking to follow Jesus, grow in our understanding of the Bible and live out our faith in everyday life. Discover what we believe and meet our pastoral team.",
       "buttons": [
@@ -109,20 +109,21 @@
       ],
       "image": "images/bible-study.jpg",
       "image_alt": "Bible study at Allawah Church",
-      "photo_side": "right"
+      "photo_side": "right",
+      "_block": "split"
     },
     {
-      "_block": "quote",
       "show": true,
-      "text": "To know **Christ** and\nmake **Christ** known"
+      "text": "To know **Christ** and\nmake **Christ** known",
+      "_block": "quote"
     },
     {
-      "_block": "photo_full",
       "show": true,
       "image": "images/church-family.jpg",
       "image_position": "50% 62%",
       "image_alt": "The Allawah Church family together outside the church",
-      "show_socials": true
+      "show_socials": true,
+      "_block": "photo_full"
     }
   ]
 }

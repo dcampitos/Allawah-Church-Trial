@@ -112,12 +112,10 @@
     {
       "label": "Safe ministry",
       "link": "about.html#safe-ministry",
-      "icon": "",
       "show": true
     }
   ],
   "copyright": "© 2026 Allawah Community Church",
-  "school_terms": [],
   "utc_offset_hours": 11,
   "hide_from_search": true
 }

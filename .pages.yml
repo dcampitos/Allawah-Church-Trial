@@ -4,7 +4,7 @@ media:
 - name: images
   label: Photos
   input: images
-  output: /images
+  output: images
   categories:
   - image
   rename: safe
@@ -52,11 +52,11 @@ components:
     - name: word_yellow
       label: Name (yellow part)
       type: string
-      default: allawah
+      description: e.g. allawah
     - name: word_white
       label: Name (white part)
       type: string
-      default: church
+      description: e.g. church
     - name: tagline
       label: Tagline
       type: string
@@ -152,7 +152,7 @@ components:
     - name: tag
       label: Red label
       type: string
-      default: Upcoming events
+      description: e.g. Upcoming events. Leave empty for none.
     - name: heading
       label: Heading
       type: text
@@ -213,6 +213,7 @@ components:
     - name: countdown_to
       label: Countdown to
       type: date
+      default: ''
       options:
         format: yyyy-MM-dd'T'HH:mm
         time: true
@@ -224,9 +225,10 @@ components:
     - name: hide_after
       label: Hide from
       type: date
+      default: ''
       options:
         format: yyyy-MM-dd
-      description: This section disappears from this date. Leave empty to keep it.
+      description: Optional. Pick a date after today; this section disappears from that date. To hide it straight away, use Show on website.
   block_events:
     type: object
     label: Upcoming events
@@ -650,6 +652,7 @@ components:
     - name: countdown_to
       label: Countdown to
       type: date
+      default: ''
       options:
         format: yyyy-MM-dd'T'HH:mm
         time: true
@@ -696,12 +699,14 @@ components:
     - name: event_start
       label: Starts (for Add to calendar)
       type: date
+      default: ''
       options:
         format: yyyy-MM-dd'T'HH:mm
         time: true
     - name: event_end
       label: Ends (for Add to calendar)
       type: date
+      default: ''
       options:
         format: yyyy-MM-dd'T'HH:mm
         time: true
@@ -734,11 +739,11 @@ components:
     - name: share_label
       label: Share button text
       type: string
-      default: Share invite
+      description: Leave empty for "Share invite".
     - name: whats_on_heading
       label: What's on heading
       type: string
-      default: What's on
+      description: Leave empty for "What's on".
     - name: whats_on
       label: What's on
       type: object
@@ -989,11 +994,13 @@ content:
     - name: start
       label: First day
       type: date
+      default: ''
       options:
         format: yyyy-MM-dd
     - name: end
       label: Last day
       type: date
+      default: ''
       options:
         format: yyyy-MM-dd
     description: Used by events marked "Term time only". Add each term's dates.
@@ -1076,9 +1083,10 @@ content:
     - name: hide_after
       label: Switch off from
       type: date
+      default: ''
       options:
         format: yyyy-MM-dd
-      description: Optional. The page switches itself off on this date (checked daily).
+      description: Optional. Pick a date after today; the page switches itself off on that date. To switch it off straight away, use Show on website.
     - name: title
       label: Browser tab title
       type: string
@@ -1137,9 +1145,10 @@ content:
     - name: hide_after
       label: Switch off from
       type: date
+      default: ''
       options:
         format: yyyy-MM-dd
-      description: Optional. The page switches itself off on this date (checked daily).
+      description: Optional. Pick a date after today; the page switches itself off on that date. To switch it off straight away, use Show on website.
     - name: title
       label: Browser tab title
       type: string
@@ -1198,9 +1207,10 @@ content:
     - name: hide_after
       label: Switch off from
       type: date
+      default: ''
       options:
         format: yyyy-MM-dd
-      description: Optional. The page switches itself off on this date (checked daily).
+      description: Optional. Pick a date after today; the page switches itself off on that date. To switch it off straight away, use Show on website.
     - name: title
       label: Browser tab title
       type: string
@@ -1245,9 +1255,10 @@ content:
     - name: hide_after
       label: Switch off from
       type: date
+      default: ''
       options:
         format: yyyy-MM-dd
-      description: Optional. The page switches itself off on this date (checked daily).
+      description: Optional. Pick a date after today; the page switches itself off on that date. To switch it off straight away, use Show on website.
     - name: title
       label: Browser tab title
       type: string
@@ -1315,6 +1326,8 @@ content:
   - name: date
     label: Date
     type: date
+    default: ''
+    required: true
     options:
       format: yyyy-MM-dd
     description: For repeating events, the first date. The day of the week repeats from this date.
@@ -1329,7 +1342,7 @@ content:
   - name: location
     label: Location
     type: string
-    default: St George Christian School
+    description: e.g. St George Christian School. Leave empty to show no location.
   - name: description
     label: Short description
     type: text
@@ -1371,12 +1384,14 @@ content:
   - name: ends_on
     label: Stop repeating after
     type: date
+    default: ''
     options:
       format: yyyy-MM-dd
-    description: Optional.
+    description: Optional. The last date it happens. Leave empty to keep repeating.
   - name: skip_dates
     label: Skip these dates
     type: date
+    default: ''
     list: true
     options:
       format: yyyy-MM-dd
@@ -1445,9 +1460,10 @@ content:
     - name: hide_after
       label: Switch off from
       type: date
+      default: ''
       options:
         format: yyyy-MM-dd
-      description: Optional. The page switches itself off on this date (checked daily).
+      description: Optional. Pick a date after today; the page switches itself off on that date. To switch it off straight away, use Show on website.
     - name: title
       label: Browser tab title
       type: string
@@ -1521,9 +1537,10 @@ content:
     - name: hide_after
       label: Switch off from
       type: date
+      default: ''
       options:
         format: yyyy-MM-dd
-      description: Optional. The page switches itself off on this date (checked daily).
+      description: Optional. Pick a date after today; the page switches itself off on that date. To switch it off straight away, use Show on website.
     - name: title
       label: Browser tab title
       type: string
@@ -1540,7 +1557,7 @@ content:
       label: Show a sub-menu bar under the top photo
       type: boolean
       description: Lists the sections that have a sub-menu label.
-      default: false
+      default: true
     - name: theme
       type: string
       hidden: true
@@ -1607,9 +1624,10 @@ content:
     - name: hide_after
       label: Switch off from
       type: date
+      default: ''
       options:
         format: yyyy-MM-dd
-      description: Optional. The page switches itself off on this date (checked daily).
+      description: Optional. Pick a date after today; the page switches itself off on that date. To switch it off straight away, use Show on website.
     - name: title
       label: Browser tab title
       type: string
@@ -1626,7 +1644,7 @@ content:
       label: Show a sub-menu bar under the top photo
       type: boolean
       description: Lists the sections that have a sub-menu label.
-      default: false
+      default: true
     - name: theme
       type: string
       hidden: true

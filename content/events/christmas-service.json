@@ -1,13 +1,15 @@
 {
   "title": "Christmas service",
+  "show": true,
   "date": "2026-12-20",
   "start_time": "5:00pm",
   "end_time": "7:00pm",
   "location": "St George Christian School",
   "description": "Carols, a Bible talk, kids activities and a sausage sizzle. Everyone welcome!",
   "repeat": "none",
+  "monthly_week": "first",
+  "term_time": false,
   "button_label": "Christmas details",
   "button_link": "christmas.html",
-  "show_on_home": false,
-  "show": true
+  "show_on_home": false
 }

@@ -1,12 +1,13 @@
 {
   "title": "Mainly Music",
+  "show": true,
   "date": "2026-12-07",
   "start_time": "10:30am",
   "end_time": "12:00pm",
   "location": "St George Christian School",
   "description": "Songs, story time and play for ages 0–5 and their families. $5 per family.",
   "repeat": "weekly",
+  "monthly_week": "first",
   "term_time": true,
-  "show_on_home": false,
-  "show": true
+  "show_on_home": false
 }

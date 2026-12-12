@@ -14,7 +14,9 @@ Live preview: https://dcampitos.github.io/Allawah-Church-Trial/
 4. Click **Save**. The website updates in about a minute.
 
 ### Hiding a page
-Open the page and switch off **Show on website** (or set **Switch off from** to a date). The page and every link to it disappear. Switch it back on to bring it back.
+Open the page and switch off **Show on website**, or set **Switch off from** to a date after today. The page and every link to it disappear. Switch it back on to bring it back.
+
+A switch-off date (or an event's **Stop repeating after** date) that is the same day it was saved is ignored, so a page can't be switched off by accident. To switch something off straight away, use **Show on website**.
 
 ### Text formatting
 | Type this | To get |

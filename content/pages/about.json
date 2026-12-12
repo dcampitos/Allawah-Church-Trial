@@ -2,20 +2,19 @@
   "show": true,
   "title": "About Us | Allawah Community Church",
   "description": "What we believe, our pastoral team and our commitment to safe ministry at Allawah Community Church.",
-  "theme": "light",
   "submenu": true,
+  "theme": "light",
   "blocks": [
     {
-      "_block": "photo_hero",
       "show": true,
       "title": "*About* Allawah",
       "subtitle": "What we *believe*",
       "capitals": false,
       "image": "images/about-hero.jpg",
-      "image_position": "center 35%"
+      "image_position": "center 35%",
+      "_block": "photo_hero"
     },
     {
-      "_block": "text",
       "show": true,
       "anchor": "beliefs",
       "menu_label": "What we believe",
@@ -51,10 +50,11 @@
           "text": "The church is God’s people gathered around Christ and His word, bearing witness to Him and His rule. Men and women both use their gifts to build the church in love, with distinct and complementary roles in leadership, as in marriage."
         }
       ],
-      "outro": "Allawah Church is part of Christian Community Churches of Australia (CCCAust), a national network of independent evangelical churches united by a shared commitment to Jesus, the Bible and sharing God's love with our communities.\n\nFor the full statement of our beliefs, [contact us](connect.html)."
+      "submenu_from_headings": false,
+      "outro": "Allawah Church is part of Christian Community Churches of Australia (CCCAust), a national network of independent evangelical churches united by a shared commitment to Jesus, the Bible and sharing God's love with our communities.\n\nFor the full statement of our beliefs, [contact us](connect.html).",
+      "_block": "text"
     },
     {
-      "_block": "people",
       "show": true,
       "anchor": "leaders",
       "menu_label": "Pastoral team",
@@ -62,44 +62,39 @@
       "intro": "Real people who love Jesus and love this church family — we'd love to meet you over a coffee after the service.",
       "people": [
         {
+          "show": true,
           "name": "Roy Gomez",
           "role": "Pastoral Team",
-          "photo": "images/pastor-roy.jpg",
-          "bio": "",
-          "show": true
+          "photo": "images/pastor-roy.jpg"
         },
         {
+          "show": true,
           "name": "Reyes Vasquez",
           "role": "Pastoral Team",
-          "photo": "images/pastor-reyes.jpg",
-          "bio": "",
-          "show": true
+          "photo": "images/pastor-reyes.jpg"
         },
         {
+          "show": true,
           "name": "Italo Bustamante",
           "role": "Pastoral Team",
-          "photo": "images/pastor-italo.jpg",
-          "bio": "",
-          "show": true
+          "photo": "images/pastor-italo.jpg"
         },
         {
+          "show": true,
           "name": "China Reweti",
           "role": "Pastoral Team",
-          "photo": "images/pastor-china.jpg",
-          "bio": "",
-          "show": true
+          "photo": "images/pastor-china.jpg"
         },
         {
+          "show": true,
           "name": "Darrien Conley",
           "role": "Youth & Young Adults Pastor",
-          "photo": "images/pastor-darrien.jpg",
-          "bio": "",
-          "show": true
+          "photo": "images/pastor-darrien.jpg"
         }
-      ]
+      ],
+      "_block": "people"
     },
     {
-      "_block": "points",
       "show": true,
       "anchor": "safe-ministry",
       "menu_label": "Safe ministry",
@@ -131,11 +126,12 @@
           "text": "We work to build a culture where people feel safe and encouraged to raise concerns about their own safety or the safety of others."
         }
       ],
-      "note": "**Raise a concern or request our full Child Safe Policy:** email [info@allawahchurch.com](mailto:info@allawahchurch.com?subject=Child%20Safe%20Policy). If a child is in immediate danger, call **000**."
+      "note": "**Raise a concern or request our full Child Safe Policy:** email [info@allawahchurch.com](mailto:info@allawahchurch.com?subject=Child%20Safe%20Policy). If a child is in immediate danger, call **000**.",
+      "_block": "points"
     },
     {
-      "_block": "socials_band",
-      "show": true
+      "show": true,
+      "_block": "socials_band"
     }
   ]
 }

@@ -2,41 +2,46 @@
  "events": [
   {
    "title": "Allawah Nights",
+   "show": true,
    "date": "2026-11-29",
    "start_time": "5:00pm",
    "location": "St George Christian School",
    "description": "Worship, testimonies and a message from God's Word, then dinner together.",
    "repeat": "monthly",
    "monthly_week": "last",
+   "term_time": false,
    "button_label": "Find out more",
    "button_link": "services.html#nights",
-   "show_on_home": true,
-   "show": true
+   "show_on_home": true
   },
   {
    "title": "Allawah Youth",
+   "show": true,
    "date": "2026-12-04",
    "start_time": "6:00pm",
    "end_time": "9:00pm",
    "location": "St George Christian School",
    "description": "For high school students.",
    "repeat": "weekly",
+   "monthly_week": "first",
+   "term_time": false,
    "show_on_home": false,
-   "show": true,
    "button_link": ""
   },
   {
    "title": "Christmas service",
+   "show": true,
    "date": "2026-12-20",
    "start_time": "5:00pm",
    "end_time": "7:00pm",
    "location": "St George Christian School",
    "description": "Carols, a Bible talk, kids activities and a sausage sizzle. Everyone welcome!",
    "repeat": "none",
+   "monthly_week": "first",
+   "term_time": false,
    "button_label": "Christmas details",
    "button_link": "christmas.html",
-   "show_on_home": false,
-   "show": true
+   "show_on_home": false
   },
   {
    "title": "Church Lunch",
@@ -53,15 +58,16 @@
   },
   {
    "title": "Mainly Music",
+   "show": true,
    "date": "2026-12-07",
    "start_time": "10:30am",
    "end_time": "12:00pm",
    "location": "St George Christian School",
    "description": "Songs, story time and play for ages 0–5 and their families. $5 per family.",
    "repeat": "weekly",
+   "monthly_week": "first",
    "term_time": true,
    "show_on_home": false,
-   "show": true,
    "button_link": ""
   }
  ],

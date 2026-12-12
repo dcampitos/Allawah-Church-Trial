@@ -5,7 +5,7 @@ Church staff edit content/ through Pages CMS (see .pages.yml). After every
 save, a GitHub Action runs this script and commits the regenerated .html files.
 Run it yourself with:  python3 _build/build.py
 """
-import glob, hashlib, html, json, os, re, datetime
+import glob, hashlib, html, json, os, re, datetime, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = lambda *p: os.path.join(ROOT, 'content', *p)
@@ -235,7 +235,7 @@ def b_quote(b, ctx):
 </section>'''
 
 def b_photo_full(b, ctx):
-    soc = f'\n  <div class="socials-wrap">{socials()}</div>' if b.get('show_socials') else ''
+    soc = f'\n  <div class="socials-wrap">{socials()}</div>' if b.get('show_socials', True) else ''
     return f'''<section class="collage"{anchor(b)} aria-label="{esc(b.get('image_alt'))}">
   <div class="family cz" style="--bg:url({esc(img(b.get('image')))});--pos:{esc(b.get('image_position') or '50% 62%')}" role="img" aria-label="{esc(b.get('image_alt'))}"></div>{soc}
 </section>'''
@@ -244,7 +244,7 @@ def b_events(b, ctx):
     return f'''<section class="evs"{anchor(b)} data-events-section hidden>
   <div class="evs-in">
     <h2 class="big">{fmt(b.get('heading'))}</h2>
-    <div class="ev-list" data-events data-max="{int(b.get('how_many') or 6)}" data-home="{'true' if b.get('home_events_only') else 'false'}"></div>
+    <div class="ev-list" data-events data-max="{int(b.get('how_many') or 3)}" data-home="{'true' if b.get('home_events_only', True) else 'false'}"></div>
   </div>
 </section>'''
 
@@ -423,6 +423,68 @@ BLOCKS = {
 }
 THEME_MAIN = {'home': ' class="v2"', 'light': ' class="ip"', 'event': ' class="xp"', 'dark': ''}
 
+# ---------------------------------------------------------------- date safety check
+# Pages CMS once filled every empty date box with the day of the save, so one
+# unchanged save could switch a page off. A switch-off date that is the same day
+# it was saved is treated as that accident: it is ignored (the page, section or
+# event stays on) and reported in the build log. To switch something off at once,
+# use its "Show on website" switch instead.
+SWITCH_OFF_KEYS = ('hide_after', 'ends_on')
+IGNORED_DATES = []
+
+def git(*args):
+    try:
+        r = subprocess.run(['git', '-C', ROOT, *args], capture_output=True, text=True, timeout=60)
+        return r.stdout if r.returncode == 0 else None
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+def save_days(rel, needle):
+    """The day (UTC and Sydney) on which `needle` was last added to file `rel`.
+    Not committed yet, or no git history: today."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    when = None
+    for line in (git('log', '--format=%H %cI', '-S' + needle, '--', rel) or '').splitlines():
+        sha, stamp = line.split(' ', 1)
+        if git('rev-parse', '--verify', '--quiet', sha + '^') is None and \
+                (git('rev-parse', '--is-shallow-repository') or '').strip() == 'true':
+            return set()  # partial history: this commit isn't really where it was added
+        after = (git('show', f'{sha}:{rel}') or '').count(needle)
+        before = (git('show', f'{sha}^:{rel}') or '').count(needle)
+        if after > before:
+            when = datetime.datetime.fromisoformat(stamp).astimezone(datetime.timezone.utc)
+            break
+    if when is None and git('rev-parse', 'HEAD') is not None and (git('status', '--porcelain', '--', rel) or '') == '':
+        return set()  # committed, but its history isn't available here: can't tell, so trust it
+    when = when or now
+    local = when + datetime.timedelta(hours=float(SITE.get('utc_offset_hours') or 10))
+    return {when.date(), local.date()}
+
+def check_dates(data, path):
+    """Removes switch-off dates that match the day they were saved."""
+    rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+    def walk(node, where):
+        if isinstance(node, list):
+            for i, item in enumerate(node):
+                walk(item, f'{where}[{i + 1}]')
+        elif isinstance(node, dict):
+            for key in SWITCH_OFF_KEYS:
+                value = node.get(key)
+                d = parse_date(value) if isinstance(value, str) else None
+                if d and d in save_days(rel, json.dumps(key) + ': ' + json.dumps(value)):
+                    del node[key]
+                    IGNORED_DATES.append(f'{rel}: {where}{key} = {value}')
+                    print(f'::warning file={rel},title=Date ignored::{where}{key} = {value} was set on the day it was saved, '
+                          f'so it is ignored. Pick a later date, or use "Show on website" to switch it off now.')
+            for key, value in node.items():
+                if isinstance(value, (list, dict)):
+                    walk(value, f'{where}{key} ')
+    walk(data, '')
+    return data
+
+def load_checked(path):
+    return check_dates(load(path), path)
+
 # ---------------------------------------------------------------- page shell
 def asset_version():
     h = hashlib.md5()
@@ -555,11 +617,11 @@ MAIN_PAGES = [('home', 'index.html'), ('about', 'about.html'), ('gatherings', 's
               ('christmas', 'christmas.html'), ('connect', 'connect.html')]
 pages = []
 for key, out in MAIN_PAGES:
-    pages.append((load(C('pages', key + '.json')), out))
+    pages.append((load_checked(C('pages', key + '.json')), out))
 TEMPLATE_THEME = {'event-pages': 'event', 'story-pages': 'light', 'section-pages': 'light'}
 for folder in ('event-pages', 'story-pages', 'section-pages'):
     for f in sorted(glob.glob(C(folder, '*.json'))):
-        p = load(f)
+        p = load_checked(f)
         p.setdefault('theme', TEMPLATE_THEME[folder])
         p.setdefault('submenu', folder != 'event-pages')
         slug = re.sub(r'[^a-z0-9-]+', '-', (p.get('page_address') or os.path.splitext(os.path.basename(f))[0]).lower()).strip('-')
@@ -609,7 +671,7 @@ for page, out in pages:
 # events.json for the "Upcoming events" sections (worked out in the visitor's browser)
 events = []
 for f in sorted(glob.glob(C('events', '*.json'))):
-    e = load(f)
+    e = load_checked(f)
     if e.get('image'):
         e['image'] = img(e['image'])
     e['button_link'] = link(e.get('button_link')) if e.get('button_link') else ''
@@ -617,4 +679,5 @@ for f in sorted(glob.glob(C('events', '*.json'))):
 with open(os.path.join(ROOT, 'events.json'), 'w') as f:
     json.dump({'events': events, 'terms': SITE.get('school_terms', [])}, f, ensure_ascii=False, indent=1)
 
-print(f'Built {len(pages)} pages ({len(HIDDEN)} hidden), {len(events)} events')
+print(f'Built {len(pages)} pages ({len(HIDDEN)} hidden), {len(events)} events'
+      + (f'; ignored {len(IGNORED_DATES)} date(s) set on the day they were saved' if IGNORED_DATES else ''))

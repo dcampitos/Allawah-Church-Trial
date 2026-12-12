@@ -1,14 +1,12 @@
 {
   "show": true,
-  "hide_after": "",
   "title": "Christmas at Allawah Church | Sunday 20 December, 5pm",
   "description": "An Allawah Church Christmas — carols, a Bible talk, kids activities and a sausage sizzle. Sunday 20 December, 5pm at St George Christian School, Allawah. Everyone welcome.",
   "share_image": "images/christmas-share.jpg",
-  "theme": "event",
   "submenu": false,
+  "theme": "event",
   "blocks": [
     {
-      "_block": "event_page",
       "show": true,
       "image": "images/christmas-logo.jpg",
       "image_alt": "An Allawah Church Christmas",
@@ -44,10 +42,10 @@
       "calendar_title": "An Allawah Church Christmas",
       "calendar_description": "Christmas carols, Bible talk, kids activities and a sausage sizzle. Everyone welcome!",
       "share_button": true,
-      "share_label": "Share invite",
       "share_title": "An Allawah Church Christmas",
       "share_text": "Christmas service — Sunday 20 December, 5pm at St George Christian School, 67 Woids Ave, Allawah. Everyone welcome!",
       "share_image": "images/christmas-share.jpg",
+      "share_label": "Share invite",
       "whats_on_heading": "What's on",
       "whats_on": [
         {
@@ -74,7 +72,8 @@
         {
           "text": "Questions? [Send us a message](connect.html?interest=Christmas) or email [info@allawahchurch.com](mailto:info@allawahchurch.com?subject=Christmas%20service)."
         }
-      ]
+      ],
+      "_block": "event_page"
     }
   ]
 }

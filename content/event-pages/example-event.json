@@ -1,22 +1,21 @@
 {
-  "show": false,
   "page_address": "example-event",
   "menu_label": "Easter",
   "in_menu": false,
   "in_footer": false,
-  "hide_after": "",
+  "show": false,
   "title": "Easter at Allawah Church",
   "description": "Join us for Easter at Allawah Church.",
   "share_image": "images/og-image.jpg",
+  "submenu": false,
+  "theme": "event",
   "blocks": [
     {
-      "_block": "event_page",
       "show": true,
       "image": "images/og-image.jpg",
       "image_alt": "Easter at Allawah Church",
       "stars": false,
       "invite_text": "You're invited",
-      "countdown_to": "",
       "on_the_day_text": "Today",
       "headline": "Easter Sunday · 10:30am",
       "intro": "Example text — replace with the event details.",
@@ -34,9 +33,9 @@
       "directions_button": true,
       "calendar_button": false,
       "share_button": true,
-      "share_label": "Share invite",
       "share_title": "Easter at Allawah Church",
       "share_text": "Join us for Easter at Allawah Church.",
+      "share_label": "Share invite",
       "whats_on_heading": "What's on",
       "whats_on": [
         {
@@ -48,7 +47,8 @@
         {
           "text": "Questions? [Send us a message](connect.html)."
         }
-      ]
+      ],
+      "_block": "event_page"
     }
   ]
 }

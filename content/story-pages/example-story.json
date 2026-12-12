@@ -1,24 +1,24 @@
 {
-  "show": false,
   "page_address": "example-story",
   "menu_label": "Example story",
   "in_menu": false,
   "in_footer": false,
+  "show": false,
   "title": "Example story page | Allawah Community Church",
   "description": "Example story page.",
-  "share_image": "",
+  "submenu": true,
+  "theme": "light",
   "blocks": [
     {
-      "_block": "photo_hero",
       "show": true,
       "title": "*Example* story",
       "subtitle": "A short *subtitle*",
       "capitals": false,
       "image": "images/about-hero.jpg",
-      "image_position": "center 35%"
+      "image_position": "center 35%",
+      "_block": "photo_hero"
     },
     {
-      "_block": "text",
       "show": true,
       "anchor": "story",
       "menu_label": "Our story",
@@ -34,16 +34,18 @@
           "text": "Example paragraph."
         }
       ],
+      "submenu_from_headings": false,
       "buttons": [
         {
           "label": "Connect with us",
           "link": "connect.html"
         }
-      ]
+      ],
+      "_block": "text"
     },
     {
-      "_block": "socials_band",
-      "show": true
+      "show": true,
+      "_block": "socials_band"
     }
   ]
 }

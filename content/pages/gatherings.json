@@ -2,103 +2,98 @@
   "show": true,
   "title": "Our Gatherings | Allawah Community Church",
   "description": "Sundays 10:30am at St George Christian School, Allawah. Sunday Gatherings, Allawah Kids, Youth, Mainly Music, Connect Groups, Allawah Nights, location and parking.",
-  "theme": "light",
   "submenu": true,
+  "theme": "light",
   "blocks": [
     {
-      "_block": "photo_hero",
       "show": true,
       "title": "_Our_ Gatherings",
       "subtitle": "Join us on *Sunday*",
       "capitals": true,
       "image": "images/gatherings-hero.jpg",
-      "image_position": "center 45%"
+      "image_position": "center 45%",
+      "_block": "photo_hero"
     },
     {
-      "_block": "text",
       "show": true,
       "style": "intro",
-      "intro": "Following Jesus is a journey we take together. Whether you're looking to connect with a church community, grow in your faith or explore Christianity for the first time, there's a place for you at Allawah.\n\nDiscover the different ways to get involved, build relationships and take your next step in following Jesus."
+      "intro": "Following Jesus is a journey we take together. Whether you're looking to connect with a church community, grow in your faith or explore Christianity for the first time, there's a place for you at Allawah.\n\nDiscover the different ways to get involved, build relationships and take your next step in following Jesus.",
+      "submenu_from_headings": false,
+      "_block": "text"
     },
     {
-      "_block": "tiles",
       "show": true,
       "items": [
         {
-          "anchor": "sunday",
-          "menu_label": "Sunday",
+          "show": true,
           "heading": "*Sunday*\nGatherings",
           "when": "Sundays | 10:30am",
           "text": "Our Sunday gatherings are at the heart of our life together as a church. You're welcome to arrive from 10am — grab a coffee, get to know us and enjoy a chat before we begin at 10:30am. Each service has band-led worship, prayer, an offering, and a message that unpacks the Bible and applies it to everyday life. The service finishes around 12pm. Everyone is welcome!",
-          "image": "images/gatherings-sunday.jpg",
-          "image_position": "50% 40%",
           "buttons": [
             {
               "label": "Let us know you're coming",
               "link": "connect.html?interest=Visiting%20Sunday"
             }
           ],
-          "show": true
+          "image": "images/gatherings-sunday.jpg",
+          "image_position": "50% 40%",
+          "anchor": "sunday",
+          "menu_label": "Sunday"
         },
         {
-          "anchor": "kids",
-          "menu_label": "Kids",
+          "show": true,
           "heading": "*Allawah*\nKids",
           "when": "Sundays | 10:30am, during the service",
           "text": "Allawah Kids is for children from Preschool to Year 8. Check in at the Allawah Kids desk before the service. Children join us for the singing before heading to their program. Please pick up straight after the service ends.",
           "image": "images/gatherings-kids.jpg",
           "image_position": "50% 60%",
-          "buttons": [],
-          "show": true
+          "anchor": "kids",
+          "menu_label": "Kids"
         },
         {
-          "anchor": "youth",
-          "menu_label": "Youth",
+          "show": true,
           "heading": "*Allawah*\nYouth",
           "when": "Fridays | 6pm–9pm",
           "text": "For high school students to explore what it means to follow Jesus, grow in their faith and build friendships.",
           "image": "images/youth-group.jpg",
           "image_position": "50% 62%",
-          "buttons": [],
-          "show": true
+          "anchor": "youth",
+          "menu_label": "Youth"
         },
         {
-          "anchor": "mainly-music",
-          "menu_label": "Mainly Music",
+          "show": true,
           "heading": "*Mainly*\nMusic",
           "when": "Mondays in term | 10:30am–12pm",
           "text": "Music, story time, play and interaction fun for children ages 0–5 and their families. $5 per family.",
           "image": "images/mainly-music.jpg",
           "image_position": "50% 55%",
-          "buttons": [],
-          "show": true
+          "anchor": "mainly-music",
+          "menu_label": "Mainly Music"
         },
         {
-          "anchor": "groups",
-          "menu_label": "Connect Groups",
+          "show": true,
           "heading": "*Connect*\nGroups",
           "when": "During the week | Various locations",
           "text": "Home Bible studies in Mortdale, Riverwood, Padstow and Oatley.",
           "image": "images/bible-study.jpg",
           "image_position": "60% 50%",
-          "buttons": [],
-          "show": true
+          "anchor": "groups",
+          "menu_label": "Connect Groups"
         },
         {
-          "anchor": "nights",
-          "menu_label": "Allawah Nights",
+          "show": true,
           "heading": "*Allawah*\nNights",
           "when": "Last Sunday of the month | 5pm",
           "text": "Our monthly evening service. We gather for contemporary worship, shared testimonies and a message from God's Word — roughly an hour. Afterwards we enjoy dinner together, so plan to stay for a meal.",
           "image": "images/allawah-nights-hd.jpg",
           "image_position": "50% 8%",
-          "buttons": [],
-          "show": true
+          "anchor": "nights",
+          "menu_label": "Allawah Nights"
         }
-      ]
+      ],
+      "_block": "tiles"
     },
     {
-      "_block": "text",
       "show": true,
       "anchor": "location",
       "menu_label": "Location",
@@ -109,6 +104,7 @@
           "text": "Allawah Church meets at St George Christian School, 67 Woids Avenue, Allawah, where we hold our Sunday gatherings. On-site parking is available via Church Lane, with entry to the lane from First Avenue. Street parking is also available in the surrounding neighbourhood. Please be mindful and respectful of our neighbours when parking and entering or leaving the venue."
         }
       ],
+      "submenu_from_headings": false,
       "buttons": [
         {
           "label": "Get directions",
@@ -118,10 +114,10 @@
           "label": "Connect with us",
           "link": "connect.html"
         }
-      ]
+      ],
+      "_block": "text"
     },
     {
-      "_block": "watch",
       "show": true,
       "anchor": "online",
       "menu_label": "Watch online",
@@ -137,11 +133,12 @@
           "label": "Sermon podcast",
           "link": "https://open.spotify.com/show/4FTV8Dh5Ppu6lS1DZ7zf1P"
         }
-      ]
+      ],
+      "_block": "watch"
     },
     {
-      "_block": "socials_band",
-      "show": true
+      "show": true,
+      "_block": "socials_band"
     }
   ]
 }

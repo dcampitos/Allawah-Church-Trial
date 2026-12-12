@@ -2,11 +2,10 @@
   "show": true,
   "title": "Connect with us | Allawah Community Church",
   "description": "Planning a visit, keen to join a group, asking about baptism or need prayer? Send Allawah Community Church a message.",
-  "theme": "dark",
   "submenu": false,
+  "theme": "dark",
   "blocks": [
     {
-      "_block": "connect_form",
       "show": true,
       "kicker": "Connect with us",
       "heading": "We'd love to meet you",
@@ -44,7 +43,8 @@
       ],
       "privacy_text": "We only use your details to reply to you. We never share them.",
       "thanks_text": "Thanks! Your email app should open with your message ready — just press send. If it didn't, email us at [info@allawahchurch.com](mailto:info@allawahchurch.com).",
-      "follow_heading": "Follow along"
+      "follow_heading": "Follow along",
+      "_block": "connect_form"
     }
   ]
 }

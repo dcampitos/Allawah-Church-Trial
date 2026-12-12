@@ -1,13 +1,14 @@
 {
   "title": "Allawah Nights",
+  "show": true,
   "date": "2026-11-29",
   "start_time": "5:00pm",
   "location": "St George Christian School",
   "description": "Worship, testimonies and a message from God's Word, then dinner together.",
   "repeat": "monthly",
   "monthly_week": "last",
+  "term_time": false,
   "button_label": "Find out more",
   "button_link": "services.html#nights",
-  "show_on_home": true,
-  "show": true
+  "show_on_home": true
 }
