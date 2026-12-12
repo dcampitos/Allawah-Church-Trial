@@ -51,7 +51,7 @@ def a_attrs(href):
 
 def fmt(s, accent='y', bold='strong'):
     """Simple formatting for editor text:
-       *word* -> yellow   _word_ -> orange   ~word~ -> script   **word** -> bold
+       *word* -> yellow   _word_ -> orange   ~word~ -> script   **word** -> bold   __word__ -> italic
        [text](link) -> link   ^ -> yellow roof   new line -> line break"""
     t = esc(s)
     links = []
@@ -61,6 +61,7 @@ def fmt(s, accent='y', bold='strong'):
     t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', keep, t)
     t = re.sub(r'\*\*(.+?)\*\*', rf'<{bold}>\1</{bold}>', t)
     t = re.sub(r'\*(.+?)\*', rf'<span class="{accent}">\1</span>', t)
+    t = re.sub(r'__(.+?)__', r'<em>\1</em>', t)
     t = re.sub(r'(?<![\w/])_(.+?)_(?!\w)', r'<span class="o2">\1</span>', t)
     t = re.sub(r'~(.+?)~', r'<span class="script">\1</span>', t)
     t = re.sub(r'\^(\s*)(?=\S)', lambda m: ROOF_B if m[1] == '' else ROOF_A + m[1], t)

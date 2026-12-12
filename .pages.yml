@@ -105,11 +105,11 @@ components:
     - name: heading
       label: Heading
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - name: text
       label: Text
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
         start a new paragraph.'
     - component: buttons
       name: buttons
@@ -156,11 +156,11 @@ components:
     - name: heading
       label: Heading
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - name: text
       label: Text
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
         start a new paragraph.'
     - component: buttons
       name: buttons
@@ -249,7 +249,7 @@ components:
     - name: heading
       label: Heading
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - name: how_many
       label: How many to show
       type: number
@@ -274,11 +274,11 @@ components:
     - name: heading
       label: Heading
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - name: text
       label: Text
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
         start a new paragraph.'
     - name: arrows
       label: Show yellow arrows
@@ -341,11 +341,11 @@ components:
     - name: title
       label: Title
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - name: subtitle
       label: Subtitle
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - name: capitals
       label: Title in capitals
       type: boolean
@@ -390,7 +390,7 @@ components:
     - name: intro
       label: Opening text
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
         start a new paragraph.'
     - name: items
       label: Headed paragraphs
@@ -399,7 +399,7 @@ components:
       - name: heading
         label: Heading
         type: text
-        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
       - name: time
         label: Time line
         type: string
@@ -407,7 +407,7 @@ components:
       - name: text
         label: Text
         type: text
-        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
           start a new paragraph.'
       - name: anchor
         label: Link name
@@ -428,7 +428,7 @@ components:
     - name: outro
       label: Closing text
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
         start a new paragraph.'
     - component: buttons
       name: buttons
@@ -454,14 +454,14 @@ components:
       - name: heading
         label: Heading
         type: text
-        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
       - name: when
         label: Day and time
         type: string
       - name: text
         label: Text
         type: text
-        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
           start a new paragraph.'
       - component: buttons
         name: buttons
@@ -510,11 +510,11 @@ components:
     - name: heading
       label: Heading
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - name: text
       label: Text
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - component: buttons
       name: buttons
       label: Buttons (the first one is white)
@@ -547,11 +547,11 @@ components:
     - name: heading
       label: Heading
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - name: intro
       label: Intro
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
         start a new paragraph.'
     - name: people
       label: People
@@ -600,11 +600,11 @@ components:
     - name: heading
       label: Heading
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - name: intro
       label: Intro
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line. Leave a blank line to
         start a new paragraph.'
     - name: points
       label: Points
@@ -616,7 +616,7 @@ components:
       - name: text
         label: Text
         type: text
-        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
       list:
         collapsible:
           collapsed: true
@@ -624,7 +624,7 @@ components:
     - name: note
       label: Boxed note at the end
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
   block_event_page:
     type: object
     label: Event details
@@ -667,7 +667,7 @@ components:
     - name: intro
       label: Intro
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - name: facts
       label: Details list
       type: object
@@ -776,7 +776,7 @@ components:
       - name: text
         label: Note
         type: text
-        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
       list: true
   block_connect_form:
     type: object
@@ -793,11 +793,11 @@ components:
     - name: heading
       label: Heading
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - name: text
       label: Intro
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - name: facts
       label: Contact details
       type: object
@@ -808,7 +808,7 @@ components:
       - name: value
         label: Detail
         type: string
-        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+        description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
       - name: link
         label: Link (optional)
         type: string
@@ -828,11 +828,11 @@ components:
     - name: privacy_text
       label: Privacy line
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - name: thanks_text
       label: Thank-you message
       type: text
-      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
+      description: 'Formatting: `*word*` yellow · `_word_` orange · `~word~` script · `**word**` bold · `__word__` italic · `[text](link)` a link · `^` the yellow roof · a new line starts a new line.'
     - name: follow_heading
       label: Heading above social buttons
       type: string

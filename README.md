@@ -25,6 +25,7 @@ A switch-off date (or an event's **Stop repeating after** date) that is the same
 | `_word_` | orange word |
 | `~word~` | script (handwriting) font |
 | `**word**` | bold |
+| `__word__` | italic |
 | `[Text](about.html)` | a link |
 | `^` | the yellow roof from the logo |
 | a new line | a line break (a blank line starts a new paragraph) |
