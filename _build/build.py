@@ -495,6 +495,14 @@ def asset_version():
     return h.hexdigest()[:10]
 V = asset_version()
 
+def icon_version():
+    h = hashlib.md5()
+    for f in ('favicon.ico', 'images/favicon-32.png', 'images/apple-touch-icon.png'):
+        with open(os.path.join(ROOT, f), 'rb') as fh:
+            h.update(fh.read())
+    return h.hexdigest()[:10]
+IV = icon_version()  # changes when the icons change, so browsers fetch the new ones
+
 def head(page):
     title, desc = esc(page.get('title')), esc(page.get('description'))
     share = esc(img(page.get('share_image') or SITE.get('share_image')))
@@ -507,9 +515,9 @@ def head(page):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#141414">{robots}
-<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="icon" href="images/favicon-32.png?v={IV}" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico?v={IV}" sizes="any">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png?v={IV}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{esc(SITE.get('church_name'))}">
 <meta property="og:title" content="{title}">
