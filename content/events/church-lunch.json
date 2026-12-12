@@ -4,10 +4,9 @@
   "date": "2026-12-06",
   "start_time": "After the service",
   "location": "St George Christian School",
-  "description": "Stay after the service and share & enjoy lunch together.",
+  "description": "Stay after the service and share lunch together.",
   "repeat": "monthly",
   "monthly_week": "first",
-  "ends_on": "2026-12-12",
   "term_time": false,
   "show_on_home": true
 }
