@@ -1,6 +1,6 @@
 # Allawah Community Church — website
 
-Live preview: https://dcampitos.github.io/Allawah-Church-Trial/
+Live preview: https://allawah-church.github.io/Allawah-Church-Trial/
 
 ## Editing the website (church staff)
 
